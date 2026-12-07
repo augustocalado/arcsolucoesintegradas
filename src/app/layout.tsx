@@ -26,6 +26,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  verification: {
+    google: 'xZF6j7nTZKJvBGJ77onOOXsdeHjbaJvDrgXXkG-w11E',
+  },
 };
 
 // Região atendida pela operação (matriz Guarulhos + filial São José dos Campos)
