@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Video, Radio, Lock, Wrench, Map, Clock, Cpu, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Video, Radio, Lock, Wrench, Map, Clock, Cpu, CheckCircle2, Zap, House, Speaker } from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
 
 export default function Home() {
@@ -71,23 +71,6 @@ export default function Home() {
                 <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '1px' }}>Clientes Enterprise</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Seção de Clientes */}
-      <section style={{ padding: '3rem 0', background: 'var(--c-white)', borderBottom: '1px solid var(--c-border-light)' }}>
-        <div className="container">
-          <p style={{ textAlign: 'center', color: 'var(--c-metallic)', fontSize: '0.875rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '2rem' }}>
-            Grandes redes confiam em nossa tecnologia
-          </p>
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4rem', flexWrap: 'wrap' }}>
-            <img src="/images/logo_marisa.png" alt="Marisa" className="client-logo" style={{ height: '30px' }} />
-            <img src="/images/logo_cea.svg" alt="C&A" className="client-logo" style={{ height: '35px' }} />
-            <img src="/images/logo_caedu.png" alt="Caedu" className="client-logo" style={{ height: '35px' }} />
-            <img src="/images/logo_drogaria_total.png" alt="Drogaria Total" className="client-logo" style={{ height: '40px' }} />
-            <img src="/images/logo_calvin_klein.png" alt="Calvin Klein" className="client-logo" style={{ height: '25px' }} />
-            <img src="/images/logo_chanel.png" alt="Chanel" className="client-logo" style={{ height: '30px' }} />
           </div>
         </div>
       </section>
@@ -192,7 +175,10 @@ export default function Home() {
               { title: 'Controle de Acesso', desc: 'Gestão de fluxo corporativo com catracas, biometria e softwares centralizados para múltiplas filiais.', icon: <Lock size={32} />, link: '/servicos/controle-de-acesso' },
               { title: 'Manutenção Preventiva', desc: 'Rotinas rigorosas de inspeção para garantir 100% de disponibilidade dos seus equipamentos de segurança.', icon: <Wrench size={32} />, link: '/servicos/manutencao-preventiva' },
               { title: 'Inteligência de Varejo', desc: 'Integração de dados de fluxo e mapas de calor para otimização de layout de loja e inteligência de negócios.', icon: <Map size={32} />, link: '/servicos/seguranca-para-redes-varejistas' },
-              { title: 'NOC & Suporte 24/7', desc: 'Monitoramento contínuo de health check da infraestrutura, garantindo resposta imediata a qualquer falha técnica.', icon: <Clock size={32} />, link: '/servicos/suporte-emergencial' }
+              { title: 'NOC & Suporte 24/7', desc: 'Monitoramento contínuo de health check da infraestrutura, garantindo resposta imediata a qualquer falha técnica.', icon: <Clock size={32} />, link: '/servicos/suporte-emergencial' },
+              { title: 'Instalação Elétrica', desc: 'Projetos e execução elétrica para empresas, residências e consultórios: quadros de distribuição, aterramento, circuitos dedicados e adequação às normas técnicas.', icon: <Zap size={32} />, link: '/servicos/instalacao-eletrica' },
+              { title: 'Automação Residencial e Consultórios', desc: 'Iluminação inteligente, climatização, cortinas e cenas automatizadas integradas à segurança e ao controle de acesso.', icon: <House size={32} />, link: '/servicos/automacao-residencial-e-consultorios' },
+              { title: 'Sonorização Ambiente', desc: 'Áudio ambiente distribuído de alta fidelidade para lojas, consultórios e residências, com controle por zonas e integração aos demais sistemas.', icon: <Speaker size={32} />, link: '/servicos/sonorizacao-ambiente' }
             ].map((service, index) => (
               <div key={index} className="premium-card">
                 <div style={{ width: '64px', height: '64px', borderRadius: '16px', background: 'rgba(0, 86, 210, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', marginBottom: '1.5rem' }}>
@@ -224,7 +210,7 @@ export default function Home() {
 
           <div className="grid grid-cols-3">
             <div className="premium-card" style={{ padding: 0, overflow: 'hidden' }}>
-              <img src="/images/case_marisa_rf_generated_1777419740237.png" alt="Implementação Antenas Marisa" style={{ width: '100%', height: '250px', objectFit: 'cover' }} />
+              <img src="/images/case_antenas_rf_loja.png" alt="Implementação de antenas antifurto RF na entrada da loja" style={{ width: '100%', height: '250px', objectFit: 'cover' }} />
               <div style={{ padding: '2rem' }}>
                 <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--c-dark-blue)' }}>Antenas RF e Prevenção</h3>
                 <p style={{ color: 'var(--c-metallic)', fontSize: '0.9rem' }}>Implementação de antenas antifurto elegantes na entrada, sem impactar a arquitetura visual da loja.</p>

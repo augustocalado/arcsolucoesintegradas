@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://arcsolucoesintegradas.com.br'),
   title: 'ARC Soluções Integradas | Segurança Eletrônica Corporativa',
   description: 'Especialistas em CFTV Corporativo, Controle de Acesso, Antenas Antifurto e Manutenção Preventiva para Redes Varejistas e Empresas em nível nacional.',
   openGraph: {
@@ -25,10 +26,81 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'google-site-verification-code',
-  },
 };
+
+// Região atendida pela operação (matriz Guarulhos + filial São José dos Campos)
+const AREA_SERVED = [
+  'São José dos Campos',
+  'Guarulhos',
+  'Guararema',
+  'Santa Isabel',
+  'Aparecida',
+  'Jacareí',
+  'Taubaté',
+  'Caçapava',
+  'Pindamonhangaba',
+  'Guaratinguetá',
+  'Lorena',
+  'Mogi das Cruzes',
+  'Suzano',
+  'Arujá',
+  'Itaquaquecetuba',
+  'Poá',
+  'Ferraz de Vasconcelos',
+  'Biritiba Mirim',
+  'Salesópolis',
+  'Igaratá',
+  'Monteiro Lobato',
+  'Roseira',
+  'Potim',
+  'Cachoeira Paulista',
+  'Cruzeiro',
+  'Queluz',
+  'Lavrinhas',
+  'Bananal',
+  'São José do Barreiro',
+  'Areias',
+  'Silveiras',
+  'Cunha',
+  'Tremembé',
+];
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://arcsolucoesintegradas.com.br/#organization',
+  name: 'ARC Soluções Integradas',
+  url: 'https://arcsolucoesintegradas.com.br',
+  logo: 'https://arcsolucoesintegradas.com.br/images/logo_arc.png',
+  email: 'arcsolucoesintegradas@gmail.com',
+  telephone: '+55-11-97309-8174',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Alameda Yayá',
+    addressLocality: 'Guarulhos',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  areaServed: AREA_SERVED.map((name) => ({ '@type': 'City', name })),
+};
+
+const branchSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://arcsolucoesintegradas.com.br/#filial-sao-jose-dos-campos',
+  name: 'ARC Soluções Integradas - Filial São José dos Campos',
+  url: 'https://arcsolucoesintegradas.com.br',
+  telephone: '+55-11-97309-8174',
+  parentOrganization: { '@id': 'https://arcsolucoesintegradas.com.br/#organization' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'São José dos Campos',
+    addressRegion: 'SP',
+    addressCountry: 'BR',
+  },
+  areaServed: AREA_SERVED.map((name) => ({ '@type': 'City', name })),
+};
+
 
 export default function RootLayout({
   children,
@@ -38,6 +110,14 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(branchSchema) }}
+        />
         <Header />
         <main style={{ minHeight: '100vh' }}>
           {children}

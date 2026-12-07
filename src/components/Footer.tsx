@@ -45,6 +45,7 @@ export default function Footer() {
           <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <li><Link href="/sobre-a-empresa" style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>Sobre a Empresa</Link></li>
             <li><Link href="/cobertura-nacional" style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>Atendimento Nacional</Link></li>
+            <li><Link href="/atendimento" style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>Onde Atendemos</Link></li>
             <li><Link href="/servicos" style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>SLA Garantido</Link></li>
             <li><Link href="/contato" style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>Trabalhe Conosco</Link></li>
           </ul>
@@ -69,7 +70,37 @@ export default function Footer() {
         </div>
       </div>
       
-      <div className="container" style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '1px solid var(--c-blue-accent)', textAlign: 'center', color: 'var(--c-metallic)', fontSize: '0.75rem' }}>
+      <div className="container" style={{ marginTop: '2.5rem', paddingTop: '1.5rem', borderTop: '1px solid var(--c-blue-accent)' }}>
+        <p style={{ color: 'var(--c-metallic-light)', fontSize: '0.8rem', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 600 }}>
+          Onde atendemos
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem' }}>
+          {[
+            { nome: 'São José dos Campos', slug: 'sao-jose-dos-campos' },
+            { nome: 'Guarulhos', slug: 'guarulhos' },
+            { nome: 'Jacareí', slug: 'jacarei' },
+            { nome: 'Taubaté', slug: 'taubate' },
+            { nome: 'Caçapava', slug: 'cacapava' },
+            { nome: 'Guaratinguetá', slug: 'guaratingueta' },
+            { nome: 'Guararema', slug: 'guararema' },
+            { nome: 'Santa Isabel', slug: 'santa-isabel' },
+            { nome: 'Aparecida', slug: 'aparecida' },
+          ].map((cidade) => (
+            <Link
+              key={cidade.slug}
+              href={`/atendimento/${cidade.slug}`}
+              style={{ color: 'var(--c-metallic-light)', fontSize: '0.8rem' }}
+            >
+              {cidade.nome}
+            </Link>
+          ))}
+          <Link href="/atendimento" style={{ color: 'var(--c-neon-blue)', fontSize: '0.8rem', fontWeight: 600 }}>
+            Ver todas as regiões
+          </Link>
+        </div>
+      </div>
+
+      <div className="container" style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid var(--c-blue-accent)', textAlign: 'center', color: 'var(--c-metallic)', fontSize: '0.75rem' }}>
         <p>&copy; {new Date().getFullYear()} ARC Soluções Integradas. Todos os direitos reservados.</p>
       </div>
     </footer>

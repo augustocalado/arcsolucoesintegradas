@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { MapPin, Truck, Clock } from 'lucide-react';
+import Link from 'next/link';
+import { MapPin, Truck, Clock, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Cobertura Nacional | ARC Soluções Integradas',
@@ -68,10 +69,17 @@ export default function CoberturaNacional() {
 
             <div className="premium-card" style={{ padding: '3rem', textAlign: 'center', border: 'none', background: 'var(--c-bg-light)' }}>
               <div style={{ width: '100%', height: '450px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--c-white)', borderRadius: '16px', border: '1px solid var(--c-border-light)', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
-                <div style={{ textAlign: 'center' }}>
+                <div style={{ textAlign: 'center', padding: '2rem' }}>
                   <MapPin size={64} color="var(--c-blue-primary)" style={{ margin: '0 auto 1.5rem auto' }} />
-                  <h3 style={{ color: 'var(--c-dark-blue)', fontSize: '1.5rem', marginBottom: '0.5rem' }}>Mapa Interativo de Cobertura</h3>
-                  <p style={{ color: 'var(--c-metallic)', fontSize: '1rem', fontWeight: 500 }}>Atuação Nacional Integrada (100%)</p>
+                  <h3 style={{ color: 'var(--c-dark-blue)', fontSize: '1.5rem', marginBottom: '0.5rem' }}>Duas bases operacionais</h3>
+                  <p style={{ color: 'var(--c-metallic)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>Matriz Guarulhos · Filial São José dos Campos</p>
+                  <p style={{ color: 'var(--c-metallic)', fontSize: '0.95rem', marginBottom: '1.75rem' }}>
+                    São Paulo, Vale do Paraíba, Alto Tietê e região do aeroporto.
+                  </p>
+                  <Link href="/atendimento" className="btn btn-primary" style={{ padding: '0.875rem 1.75rem' }}>
+                    Ver cidades atendidas
+                    <ArrowRight size={18} />
+                  </Link>
                 </div>
               </div>
             </div>
