@@ -72,7 +72,7 @@ export default function Footer() {
               <li><Link href="/atendimento">Cidades e bairros</Link></li>
               <li><Link href="/orcamento">Solicitar orçamento</Link></li>
               <li><Link href="/contato">Contato</Link></li>
-              <li><Link href="/documentos">Documentos</Link></li>
+              <li><Link href="/admin">Área restrita</Link></li>
             </ul>
           </div>
 

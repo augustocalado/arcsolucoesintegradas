@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import WhatsAppFloat from '@/components/WhatsAppFloat';
+import SiteChrome from '@/components/SiteChrome';
 import { areaServed, site } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -130,10 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(branchSchema) }}
         />
-        <Header />
-        <main style={{ minHeight: '100vh' }}>{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

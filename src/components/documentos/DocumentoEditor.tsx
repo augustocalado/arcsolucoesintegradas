@@ -189,6 +189,12 @@ export default function DocumentoEditor() {
     if (!inicial.validade) inicial.validade = emDias(15);
     if (!Array.isArray(inicial.itens) || inicial.itens.length === 0) inicial.itens = [novoItem()];
 
+    /* Permite abrir direto em um modelo: /admin/documentos?tipo=os */
+    const tipoParam = new URLSearchParams(window.location.search).get('tipo');
+    if (tipoParam && TIPOS.some((t) => t.id === tipoParam)) {
+      inicial = { ...inicial, tipo: tipoParam as Tipo, numero: gerarNumero(tipoParam as Tipo) };
+    }
+
     setDoc(inicial);
     setCarregado(true);
   }, []);

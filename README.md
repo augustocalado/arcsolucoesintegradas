@@ -36,13 +36,28 @@ src/
     contato/                    # Canais de contato
     sobre-a-empresa/            # Institucional
     cobertura-nacional/         # Regiões atendidas
+    admin/                      # Painel interno (login, visão geral, documentos)
     sitemap.ts / robots.ts      # SEO
   components/                   # Header, Footer, formulário, ícones, logo
+  lib/admin-auth.ts             # Sessão e senha do painel
+  proxy.ts                      # Protege /admin
   data/
     site.ts                     # Marca, domínio, contatos e áreas atendidas
     seo-pages.ts                # Conteúdo/SEO dos serviços
     atendimento.ts              # Conteúdo/SEO das cidades
 ```
+
+## Painel interno (`/admin`)
+
+Área restrita com senha, onde ficam os documentos da empresa.
+
+1. Copie `.env.example` para `.env.local` e defina `ADMIN_PASSWORD` e `ADMIN_SECRET`.
+2. Acesse `/admin` (ou o link **Área restrita** no rodapé) e informe a senha.
+3. Em **Documentos** há três modelos: proposta comercial, ordem de serviço e recibo.
+4. Preencha, salve o cliente se quiser reaproveitar e clique em **Imprimir / PDF** (A4, com assinaturas).
+
+O rascunho e o cadastro de clientes ficam no `localStorage` do navegador — não vão para o servidor.
+A sessão é um cookie `httpOnly` assinado com `ADMIN_SECRET`, válido por 7 dias.
 
 ## Onde alterar dados
 
