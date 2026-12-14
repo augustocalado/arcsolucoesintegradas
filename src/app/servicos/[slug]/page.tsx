@@ -1,118 +1,252 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { notFound } from 'next/navigation';
-import { seoPages } from '@/data/seo-pages';
+import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import ServiceIcon from '@/components/ServiceIcon';
+import { getService, seoPages, serviceList } from '@/data/seo-pages';
+import { areaServed, site, whatsappLink } from '@/data/site';
 
-// SEO data for each targeted page
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return Object.keys(seoPages).map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = await params;
-  const pageData = seoPages[p.slug];
-  
-  if (!pageData) {
-    return { title: 'Serviço não encontrado' };
-  }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const page = getService(slug);
+
+  if (!page) return { title: 'Serviço não encontrado' };
 
   return {
-    title: pageData.title,
-    description: pageData.desc,
-    keywords: pageData.keywords,
+    title: page.title,
+    description: page.desc,
+    keywords: page.keywords,
+    alternates: { canonical: `/servicos/${slug}` },
+    openGraph: {
+      title: page.title,
+      description: page.desc,
+      url: `${site.url}/servicos/${slug}`,
+      siteName: site.name,
+      locale: 'pt_BR',
+      type: 'website',
+    },
   };
 }
 
-export default async function ServiceSlugPage({ params }: { params: Promise<{ slug: string }> }) {
-  const p = await params;
-  const pageData = seoPages[p.slug];
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  const page = getService(slug);
 
-  if (!pageData) {
-    notFound();
-  }
+  if (!page) notFound();
 
-  const schemaMarkup = {
-    "@context": "https://schema.org",
-    "@type": pageData.schema,
-    "name": pageData.h1,
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "C5S Security",
-      "image": "https://c5s.com.br/logo.png"
-    },
-    "description": pageData.desc
+  const relacionados = serviceList.filter((service) => service.slug !== slug).slice(0, 3);
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': page.schema,
+    '@id': `${site.url}/servicos/${slug}#service`,
+    name: page.h1,
+    serviceType: page.h1,
+    description: page.desc,
+    url: `${site.url}/servicos/${slug}`,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: areaServed.map((name) => ({ '@type': 'City', name })),
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.pergunta,
+      acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Serviços', item: `${site.url}/servicos` },
+      { '@type': 'ListItem', position: 3, name: page.h1, item: `${site.url}/servicos/${slug}` },
+    ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
-      />
-      
-      {/* Service Hero Banner */}
-      <section className="section-padding" style={{ 
-        paddingTop: '9rem',
-        background: pageData.heroImage ? `url(${pageData.heroImage}) no-repeat fixed` : 'linear-gradient(135deg, var(--c-dark-blue) 0%, var(--c-blue-accent) 100%)',
-        backgroundPosition: pageData.heroPosition || 'center',
-        backgroundSize: pageData.heroSize || 'cover',
-        position: 'relative', 
-        overflow: 'hidden' 
-      }}>
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: pageData.heroImage ? 'linear-gradient(to right, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.6) 100%)' : 'radial-gradient(circle at right, rgba(0, 86, 210, 0.4) 0%, transparent 60%)', zIndex: 0 }}></div>
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ maxWidth: '800px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', borderRadius: '30px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', marginBottom: '1.5rem', color: 'var(--c-white)', fontSize: '0.875rem', fontWeight: 600 }}>
-              <ShieldCheck size={16} color="var(--c-neon-blue)" /> Serviço Especializado
-            </div>
-            <h1 style={{ marginBottom: '1.5rem', color: 'var(--c-white)' }}>{pageData.h1}</h1>
-            <p style={{ fontSize: '1.25rem', color: 'rgba(255,255,255,0.8)', marginBottom: '2.5rem', lineHeight: 1.8 }}>{pageData.subtitle}</p>
-            
-            <Link href="/orcamento" className="btn btn-primary" style={{ padding: '1rem 2rem' }}>
-              Solicitar Orçamento Agora <ArrowRight size={18} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+
+      <section className="page-hero">
+        <div className="container">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Início</Link>
+            <span>/</span>
+            <Link href="/servicos">Serviços</Link>
+            <span>/</span>
+            <span className="current">{page.h1}</span>
+          </nav>
+
+          <span className="hero-badge">
+            <ShieldCheck size={15} /> Serviço em baixa tensão
+          </span>
+
+          <h1>{page.h1}</h1>
+          <p>{page.subtitle}</p>
+
+          <div className="btn-row" style={{ marginTop: '2rem' }}>
+            <Link href="/orcamento" className="btn btn-accent">
+              Solicitar orçamento <ArrowRight size={17} />
             </Link>
+            <a
+              href={whatsappLink(`Olá! Gostaria de um orçamento de ${page.h1.toLowerCase()}.`)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost-light"
+            >
+              <WhatsAppIcon size={18} color="#ffffff" /> WhatsApp
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="section-padding" style={{ background: 'var(--c-white)' }}>
+      <section className="section section--white">
         <div className="container">
-          <div className="grid grid-cols-2" style={{ alignItems: 'flex-start' }}>
+          <div className="split" style={{ alignItems: 'flex-start' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <span style={{ width: '30px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-                <span style={{ color: 'var(--c-blue-primary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.875rem' }}>Diferencial C5S</span>
+              <span className="eyebrow">Como funciona</span>
+              <h2 style={{ marginBottom: '1.4rem' }}>{page.aboutTitle}</h2>
+              <div className="prose">
+                <p>{page.aboutText}</p>
               </div>
-              <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--c-dark-blue)' }}>{pageData.aboutTitle}</h2>
-              <p style={{ color: 'var(--c-metallic)', marginBottom: '2rem', lineHeight: 1.8, fontSize: '1.125rem' }}>
-                {pageData.aboutText}
-              </p>
-              
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {pageData.features.map((item, i) => (
-                  <li key={i} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                    <CheckCircle2 color="var(--c-blue-primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
-                    <span style={{ color: 'var(--c-dark-blue)', fontSize: '1.125rem', fontWeight: 500 }}>{item}</span>
+
+              <h3 style={{ margin: '2.2rem 0 1rem', fontSize: '1.2rem' }}>O que está incluído</h3>
+              <ul className="feature-list">
+                {page.features.map((feature) => (
+                  <li key={feature}>
+                    <Check size={17} /> {feature}
                   </li>
                 ))}
               </ul>
+
+              <div className="callout" style={{ marginTop: '2rem' }}>
+                <ShieldCheck size={18} />
+                <span>
+                  Atendimento exclusivo em baixa tensão (até 1 kV), conforme NBR 5410 e NR-10.
+                </span>
+              </div>
             </div>
-            
-            <div className="premium-card" style={{ padding: '3.5rem', borderTop: '4px solid var(--c-blue-primary)' }}>
-              <h3 style={{ fontSize: '1.75rem', marginBottom: '1rem', color: 'var(--c-dark-blue)' }}>Benefícios do Serviço</h3>
-              <p style={{ color: 'var(--c-metallic)', marginBottom: '2.5rem', fontSize: '1.125rem', lineHeight: 1.6 }}>Aumente a segurança e otimize sua operação reduzindo custos com prevenção de perdas eficiente.</p>
-              
-              <div style={{ padding: '2rem', background: 'var(--c-bg-light)', borderRadius: '12px', border: '1px solid var(--c-border-light)' }}>
-                <strong style={{ color: 'var(--c-dark-blue)', display: 'block', marginBottom: '0.75rem', fontSize: '1.125rem' }}>Dúvidas frequentes:</strong>
-                <p style={{ color: 'var(--c-metallic)', fontSize: '1rem', lineHeight: 1.6 }}>Qual o tempo de implantação? Como funciona a garantia e o SLA? Fale com um de nossos consultores para entender todos os detalhes operacionais e técnicos do projeto.</p>
+
+            <aside className="card" style={{ padding: '2.2rem', position: 'sticky', top: '6.5rem' }}>
+              <span className="icon-box icon-box--lg">
+                <ServiceIcon name={page.icon} size={30} />
+              </span>
+              <h3 style={{ fontSize: '1.35rem', marginBottom: '0.6rem' }}>
+                Precisa deste serviço?
+              </h3>
+              <p style={{ marginBottom: '1.5rem' }}>
+                Envie o endereço, o tipo de imóvel e uma foto do quadro se possível. Retornamos com o
+                escopo e o prazo.
+              </p>
+
+              <div className="feature-list" style={{ gap: '0.65rem', marginBottom: '1.6rem' }}>
+                <li style={{ fontSize: '0.875rem' }}><Check size={15} /> Diagnóstico antes do orçamento</li>
+                <li style={{ fontSize: '0.875rem' }}><Check size={15} /> Escopo e prazo por escrito</li>
+                <li style={{ fontSize: '0.875rem' }}><Check size={15} /> Registro dos testes e do serviço</li>
               </div>
 
-              <Link href="https://wa.me/5511998937891" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ display: 'flex', marginTop: '2rem', width: '100%', justifyContent: 'center', fontSize: '1.125rem', padding: '1rem' }}>
-                Falar com Especialista agora
+              <a
+                href={whatsappLink(`Olá! Preciso de ${page.h1.toLowerCase()}. Podem me ajudar?`)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary btn-block"
+              >
+                <WhatsAppIcon size={18} color="#ffffff" /> Falar no WhatsApp
+              </a>
+
+              <Link
+                href="/orcamento"
+                className="btn btn-outline btn-block"
+                style={{ marginTop: '0.7rem' }}
+              >
+                Preencher formulário
               </Link>
+
+              <p style={{ marginTop: '1.2rem', fontSize: '0.78rem', color: 'var(--muted-light)', textAlign: 'center' }}>
+                {site.phone.display} · {site.hours}
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">Dúvidas sobre o serviço</span>
+            <h2>Perguntas frequentes</h2>
+          </div>
+
+          <div className="faq">
+            {page.faq.map((item) => (
+              <details key={item.pergunta}>
+                <summary>{item.pergunta}</summary>
+                <p>{item.resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--white">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">Outros serviços</span>
+            <h2>Talvez você também precise</h2>
+          </div>
+
+          <div className="grid grid-3">
+            {relacionados.map((service) => (
+              <article className="card" key={service.slug}>
+                <span className="icon-box">
+                  <ServiceIcon name={service.icon} />
+                </span>
+                <h3 style={{ fontSize: '1.1rem' }}>{service.h1.split('—')[0].trim()}</h3>
+                <p>{service.summary}</p>
+                <Link href={`/servicos/${service.slug}`} className="card-link">
+                  Ver detalhes <ArrowRight size={15} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container">
+          <div className="cta-panel">
+            <h2>Vamos avaliar sua instalação?</h2>
+            <p>
+              Solicite uma vistoria técnica ou envie sua dúvida. Atendemos Guarulhos, São José dos
+              Campos e região.
+            </p>
+            <div className="btn-row">
+              <Link href="/orcamento" className="btn btn-accent">
+                Solicitar orçamento <ArrowRight size={17} />
+              </Link>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost-light"
+              >
+                <WhatsAppIcon size={18} color="#ffffff" /> WhatsApp
+              </a>
             </div>
           </div>
         </div>

@@ -1,5 +1,4 @@
-// Dados das páginas regionais de atendimento (SEO local)
-// Cada cidade tem conteúdo próprio para evitar páginas duplicadas (doorway pages).
+// Dados das páginas regionais de atendimento (SEO local).
 
 export type ServicoAtendimento = {
   titulo: string;
@@ -28,45 +27,50 @@ export type CidadeAtendimento = {
 };
 
 export const servicosPorHref: Record<string, ServicoAtendimento> = {
-  '/servicos/cftv-inteligente': {
-    titulo: 'CFTV Inteligente',
-    href: '/servicos/cftv-inteligente',
-    descricao: 'Câmeras IP, gravação redundante e monitoramento remoto com análise inteligente de vídeo.',
+  '/servicos/instalacao-eletrica-baixa-tensao': {
+    titulo: 'Instalação elétrica',
+    href: '/servicos/instalacao-eletrica-baixa-tensao',
+    descricao: 'Circuitos, tomadas, iluminação e quadros executados conforme a NBR 5410.',
   },
-  '/servicos/controle-de-acesso': {
-    titulo: 'Controle de Acesso',
-    href: '/servicos/controle-de-acesso',
-    descricao: 'Biometria, reconhecimento facial, catracas e gestão centralizada de entradas e saídas.',
+  '/servicos/manutencao-eletrica': {
+    titulo: 'Manutenção elétrica',
+    href: '/servicos/manutencao-eletrica',
+    descricao: 'Inspeção, termografia e reparo de quadros e circuitos, preventivo e corretivo.',
   },
-  '/servicos/antenas-antifurto': {
-    titulo: 'Antenas Antifurto (EAS)',
-    href: '/servicos/antenas-antifurto',
-    descricao: 'Sistemas AM, RF e RFID para reduzir perdas no varejo sem prejudicar a experiência de compra.',
+  '/servicos/spda-para-raios': {
+    titulo: 'SPDA e para-raios',
+    href: '/servicos/spda-para-raios',
+    descricao: 'Projeto, instalação, medição e laudo de SPDA conforme a NBR 5419.',
   },
-  '/servicos/alarmes-empresariais': {
-    titulo: 'Alarmes e Intrusão',
-    href: '/servicos/alarmes-empresariais',
-    descricao: 'Sensores, botões de pânico e integração com central de monitoramento 24 horas.',
+  '/servicos/aterramento-e-dps': {
+    titulo: 'Aterramento e DPS',
+    href: '/servicos/aterramento-e-dps',
+    descricao: 'Aterramento medido e proteção contra surtos para equipamentos sensíveis.',
   },
-  '/servicos/automacao-residencial-e-consultorios': {
-    titulo: 'Automação Residencial e Consultórios',
-    href: '/servicos/automacao-residencial-e-consultorios',
-    descricao: 'Iluminação, climatização, cortinas e cenas integradas à segurança do ambiente.',
+  '/servicos/quadros-e-qgbt': {
+    titulo: 'Quadros e QGBT',
+    href: '/servicos/quadros-e-qgbt',
+    descricao: 'Montagem e adequação de quadros com circuitos identificados e proteções corretas.',
   },
-  '/servicos/sonorizacao-ambiente': {
-    titulo: 'Sonorização Ambiente',
-    href: '/servicos/sonorizacao-ambiente',
-    descricao: 'Áudio distribuído por zonas para lojas, consultórios, hotéis e residências.',
+  '/servicos/laudos-e-inspecoes': {
+    titulo: 'Laudos e inspeções',
+    href: '/servicos/laudos-e-inspecoes',
+    descricao: 'Relatório com medições, registro fotográfico e prioridades de correção.',
   },
-  '/servicos/instalacao-eletrica': {
-    titulo: 'Instalação Elétrica',
-    href: '/servicos/instalacao-eletrica',
-    descricao: 'Quadros, aterramento e circuitos dedicados que sustentam CFTV, automação e áudio.',
+  '/servicos/iluminacao-e-eficiencia': {
+    titulo: 'Iluminação e eficiência',
+    href: '/servicos/iluminacao-e-eficiencia',
+    descricao: 'Iluminação LED, setorização e sensores para reduzir o consumo.',
   },
-  '/servicos/manutencao-preventiva': {
-    titulo: 'Manutenção Preventiva',
-    href: '/servicos/manutencao-preventiva',
-    descricao: 'Rotinas de inspeção e SLA para manter seus sistemas de segurança sempre operando.',
+  '/servicos/projetos-eletricos': {
+    titulo: 'Projetos elétricos',
+    href: '/servicos/projetos-eletricos',
+    descricao: 'Dimensionamento, memorial e diagrama para obras, reformas e ampliações.',
+  },
+  '/servicos/emergencia-e-plantao': {
+    titulo: 'Emergência elétrica',
+    href: '/servicos/emergencia-e-plantao',
+    descricao: 'Diagnóstico e reparo de curtos, quedas e disjuntores desarmando.',
   },
 };
 
@@ -78,80 +82,69 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Vale do Paraíba',
     base: 'São José dos Campos',
     prioridade: 1,
-    title: 'Segurança Eletrônica em São José dos Campos | ARC Soluções Integradas',
+    title: 'Eletricista em São José dos Campos',
     description:
-      'Instalação de CFTV, controle de acesso, alarmes e automação em São José dos Campos. Filial própria no Vale do Paraíba, com vistoria técnica e atendimento a empresas, clínicas e residências.',
-    h1: 'Segurança Eletrônica em São José dos Campos',
+      'Instalação elétrica, manutenção e SPDA em São José dos Campos. Filial própria no Vale do Paraíba para atender residências, clínicas, comércios e indústrias em baixa tensão.',
+    h1: 'Eletricista em São José dos Campos',
     subtitulo:
-      'Filial da ARC no Vale do Paraíba para atender empresas, clínicas, comércios e residências com projeto técnico e suporte local.',
+      'Filial própria no Vale do Paraíba para instalação, manutenção e SPDA em imóveis residenciais, comerciais e industriais de baixa tensão.',
     resumo:
-      'Nossa filial em São José dos Campos aproxima a engenharia da ARC do dia a dia das empresas do Vale do Paraíba. Isso significa vistoria mais rápida, instalação com equipe própria e manutenção sem depender de deslocamento da capital.',
+      'A filial de São José dos Campos aproxima a equipe da ARC do dia a dia de quem precisa resolver elétrica com agilidade — do Jardim Aquarius ao Parque Industrial.',
     paragrafos: [
-      'São José dos Campos concentra um dos maiores polos industriais e tecnológicos do interior paulista, além de um comércio forte no Centro e nos bairros da região sul. Cada perfil de operação exige um projeto diferente: uma indústria precisa de perímetro monitorado e controle de acesso restrito; uma clínica precisa de privacidade e registro de imagens em conformidade com a LGPD; uma loja precisa de prevenção de perdas sem travar o fluxo de clientes.',
-      'É exatamente esse diagnóstico que a filial de São José dos Campos faz antes de qualquer orçamento. Avaliamos planta, pontos de câmera, cabeamento disponível e rotina da equipe para dimensionar o sistema certo — sem superdimensionar custo nem deixar pontos cegos.',
+      'São José dos Campos reúne indústrias, clínicas, condomínios e um comércio forte no Centro e na região sul. Cada perfil exige um cuidado diferente: a indústria precisa de quadros com reserva e circuitos bem identificados; a clínica precisa de estabilidade para equipamentos sensíveis; a residência precisa de adequação segura, sem gambiarra.',
+      'Com base na cidade, a vistoria e a manutenção acontecem sem depender de deslocamento da capital. Isso reduz o tempo entre o chamado e o atendimento, especialmente em serviços de emergência e em contratos de manutenção preventiva.',
     ],
     destaques: [
       {
-        titulo: 'Base local, resposta mais rápida',
-        texto: 'Equipe e estoque de itens de reposição na região, o que reduz o tempo entre o chamado e o atendimento técnico.',
+        titulo: 'Base local no Vale',
+        texto: 'Equipe na região para vistoria, execução e manutenção com deslocamento mais curto.',
       },
       {
-        titulo: 'Projeto sob medida para o Vale',
-        texto: 'Experiência com indústrias, clínicas, escritórios, redes de varejo e condomínios residenciais do município.',
+        titulo: 'SPDA para galpões e prédios',
+        texto: 'Projeto, instalação, medição de aterramento e laudo conforme a NBR 5419.',
       },
       {
-        titulo: 'Integração entre sistemas',
-        texto: 'CFTV, alarme, controle de acesso e automação conversando entre si, com um único fornecedor responsável.',
+        titulo: 'Manutenção programada',
+        texto: 'Visitas fora do horário comercial para não interromper clínicas, lojas e escritórios.',
       },
     ],
     bairros: [
       'Centro',
       'Jardim Aquarius',
       'Jardim Satélite',
-      'Vila Adyana',
-      'Jardim Esplanada',
       'Urbanova',
       'Bosque dos Eucaliptos',
-      'Jardim Paulista',
-      'Jardim Morumbi',
-      'Vila Industrial',
-      'Parque Industrial',
+      'Vila Adyana',
+      'Jardim Esplanada',
       'Eugênio de Melo',
+      'Parque Industrial',
       'Alto da Ponte',
-      'São Dimas',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/controle-de-acesso',
-      '/servicos/alarmes-empresariais',
-      '/servicos/automacao-residencial-e-consultorios',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/spda-para-raios',
     ],
     faq: [
       {
-        pergunta: 'A ARC tem filial em São José dos Campos?',
+        pergunta: 'Vocês atendem indústria em São José dos Campos?',
         resposta:
-          'Sim. A filial de São José dos Campos é a base de atendimento da ARC no Vale do Paraíba, responsável por vistorias, instalação e manutenção na cidade e na região.',
+          'Sim, dentro da faixa de baixa tensão (até 1 kV). Executamos quadros, circuitos, iluminação, aterramento e SPDA em galpões e unidades industriais. Demandas de média ou alta tensão não fazem parte do escopo.',
       },
       {
-        pergunta: 'Vocês atendem Jacareí, Taubaté e cidades vizinhas?',
+        pergunta: 'Quanto tempo leva para agendar uma vistoria?',
         resposta:
-          'Sim. A partir da base de São José dos Campos atendemos Jacareí, Taubaté, Caçapava, Pindamonhangaba, Guaratinguetá, Lorena, Aparecida, Monteiro Lobato, Igaratá e demais cidades do Vale do Paraíba.',
+          'Em geral, a vistoria é agendada em poucos dias úteis, conforme a região e a agenda da equipe. Serviços urgentes são avaliados caso a caso pelo WhatsApp.',
       },
       {
-        pergunta: 'Fazem manutenção em sistema instalado por outra empresa?',
+        pergunta: 'Emitem laudo de SPDA na cidade?',
         resposta:
-          'Fazemos. Primeiro realizamos um diagnóstico do que já existe (câmeras, gravador, cabeamento e controle de acesso) e apresentamos um plano de recuperação ou padronização antes de assumir o contrato de manutenção.',
-      },
-      {
-        pergunta: 'Atendem pessoa física e residências?',
-        resposta:
-          'Sim. Além do atendimento corporativo, instalamos CFTV, alarmes, automação e sonorização em residências e condomínios de São José dos Campos.',
+          'Sim. Realizamos a inspeção, a medição de resistência de aterramento e o laudo do SPDA com registro dos resultados.',
       },
     ],
-    cta: 'Fale com a equipe de São José dos Campos',
+    cta: 'Falar com a equipe em São José dos Campos',
   },
+
   {
     slug: 'guarulhos',
     nome: 'Guarulhos',
@@ -159,30 +152,30 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Grande São Paulo',
     base: 'Guarulhos',
     prioridade: 1,
-    title: 'Segurança Eletrônica e CFTV em Guarulhos | ARC Soluções Integradas',
+    title: 'Eletricista em Guarulhos',
     description:
-      'CFTV, controle de acesso, alarmes e instalação elétrica em Guarulhos. Matriz da ARC com atendimento a indústrias, comércios, condomínios e região do aeroporto.',
-    h1: 'Segurança Eletrônica em Guarulhos',
+      'Eletricista em Guarulhos para instalação elétrica, manutenção, quadros e SPDA. Matriz da ARC com atendimento a comércios, condomínios, galpões e residências em baixa tensão.',
+    h1: 'Eletricista em Guarulhos',
     subtitulo:
-      'Matriz da ARC em Guarulhos, com estrutura técnica para atender empresas, comércios e condomínios em toda a Grande São Paulo.',
+      'Matriz da ARC em Guarulhos para atender comércios, condomínios, galpões logísticos e residências com serviço elétrico documentado.',
     resumo:
-      'Guarulhos é a base da matriz da ARC e um dos maiores polos logísticos do país. Atendemos desde o comércio de bairro até galpões, transportadoras e empresas próximas ao aeroporto, com projetos que consideram a rotina de carga e descarga e o fluxo intenso de pessoas.',
+      'Guarulhos concentra comércio, logística e condomínios em uma área extensa. A matriz da ARC fica na cidade, o que encurta o caminho entre o chamado e a execução.',
     paragrafos: [
-      'A proximidade com o aeroporto e com os principais acessos da região metropolitana faz de Guarulhos um endereço estratégico para logística. Isso também aumenta a exigência de segurança: pátios, docas e estacionamentos precisam de cobertura de vídeo que funcione à noite e em condições de iluminação difícil.',
-      'Na matriz da ARC, o projeto começa com uma vistoria no local. Definimos posição de câmeras, pontos de acesso controlados, sinalização e integração com alarme, entregando um sistema que a equipe do cliente consegue operar no dia a dia — não apenas uma lista de equipamentos.',
+      'Da região central aos bairros próximos ao aeroporto, a demanda elétrica muda bastante: lojas precisam de circuitos para climatização e vitrines; galpões precisam de quadros organizados e iluminação eficiente; condomínios precisam de manutenção preventiva nas áreas comuns.',
+      'A equipe da matriz realiza o levantamento no local, propõe o escopo e executa com identificação de circuitos e testes. Quando o serviço envolve reforma, também é possível alinhar a elétrica com a obra e com a instalação de equipamentos.',
     ],
     destaques: [
       {
-        titulo: 'Matriz com estoque e laboratório',
-        texto: 'Equipamentos testados antes da instalação e reposição rápida para clientes de Guarulhos e região.',
+        titulo: 'Matriz na cidade',
+        texto: 'Estrutura principal em Guarulhos, com deslocamento rápido para a Grande São Paulo.',
       },
       {
-        titulo: 'Experiência em logística e varejo',
-        texto: 'Projetos para docas, centros de distribuição, lojas e redes com múltiplas filiais.',
+        titulo: 'Comércio e logística',
+        texto: 'Experiência com lojas, galpões, docas e áreas de grande circulação.',
       },
       {
-        titulo: 'Atendimento na Grande SP',
-        texto: 'Cobertura também em Arujá, Itaquaquecetuba, Poá, Ferraz de Vasconcelos, Suzano, Mogi das Cruzes e Guararema.',
+        titulo: 'Quadros organizados',
+        texto: 'Adequação de quadros antigos, instalação de DR e DPS e identificação dos circuitos.',
       },
     ],
     bairros: [
@@ -191,48 +184,37 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
       'Vila Augusta',
       'Jardim Maia',
       'Taboão',
-      'Cumbica',
       'Pimentas',
+      'Cumbica',
+      'Vila Galvão',
       'Bonsucesso',
-      'Vila Rio de Janeiro',
-      'Jardim São João',
-      'Cocaia',
-      'Picanço',
-      'Tranquilidade',
       'Jardim Presidente Dutra',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/controle-de-acesso',
-      '/servicos/antenas-antifurto',
-      '/servicos/alarmes-empresariais',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/quadros-e-qgbt',
     ],
     faq: [
       {
-        pergunta: 'Qual é o tempo de atendimento em Guarulhos?',
+        pergunta: 'Vocês atendem empresas e condomínios em Guarulhos?',
         resposta:
-          'Por ser a cidade da matriz, Guarulhos tem o menor tempo de deslocamento da operação. Vistorias costumam ser agendadas em poucos dias úteis e emergências são priorizadas conforme o SLA do contrato.',
+          'Sim. Atendemos comércios, escritórios, galpões, clínicas e condomínios, com proposta detalhada e possibilidade de contrato de manutenção.',
       },
       {
-        pergunta: 'Atendem empresas na região do aeroporto e Cumbica?',
+        pergunta: 'É possível fazer o serviço fora do horário comercial?',
         resposta:
-          'Sim. Atendemos transportadoras, galpões, oficinas e comércios da região de Cumbica, Taboão, Bonsucesso e Vila Rio de Janeiro, incluindo controle de acesso para áreas restritas.',
+          'Sim. Para lojas e clínicas, programamos a intervenção fora do expediente para não interromper o atendimento.',
       },
       {
-        pergunta: 'A vistoria técnica é gratuita?',
+        pergunta: 'O orçamento é gratuito?',
         resposta:
-          'Para projetos corporativos, a primeira visita técnica é gratuita e sem compromisso. Ela gera um diagnóstico com pontos de câmera, infraestrutura necessária e estimativa de investimento.',
-      },
-      {
-        pergunta: 'Instalam CFTV em condomínios?',
-        resposta:
-          'Sim. Atendemos condomínios residenciais e comerciais com CFTV em áreas comuns, controle de acesso de portaria e integração com a administração do condomínio.',
+          'A solicitação é gratuita. Quando o serviço exige vistoria técnica, o deslocamento e o diagnóstico são informados antes do agendamento.',
       },
     ],
-    cta: 'Solicite uma vistoria em Guarulhos',
+    cta: 'Falar com a matriz em Guarulhos',
   },
+
   {
     slug: 'jacarei',
     nome: 'Jacareí',
@@ -240,71 +222,67 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Vale do Paraíba',
     base: 'São José dos Campos',
     prioridade: 2,
-    title: 'CFTV e Segurança Eletrônica em Jacareí | ARC Soluções Integradas',
+    title: 'Eletricista em Jacareí',
     description:
-      'Instalação de CFTV, alarmes, controle de acesso e manutenção em Jacareí. Atendimento a indústrias, galpões e comércio com base em São José dos Campos.',
-    h1: 'Segurança Eletrônica em Jacareí',
+      'Eletricista em Jacareí para instalação elétrica, manutenção, aterramento e SPDA. Atendimento em baixa tensão para indústrias, comércios e residências da cidade.',
+    h1: 'Eletricista em Jacareí',
     subtitulo:
-      'Projetos de CFTV, controle de acesso e alarmes para indústrias, galpões e comércios de Jacareí, com atendimento a partir da filial de São José dos Campos.',
+      'Atendimento a partir da filial de São José dos Campos para Jacareí, com foco em manutenção, instalação e proteção elétrica.',
     resumo:
-      'Jacareí tem forte vocação industrial e logística, com galpões e empresas que precisam monitorar pátios, docas e áreas restritas. A ARC atende a cidade a partir da filial de São José dos Campos, com projeto técnico e equipe de instalação própria.',
+      'Jacareí combina um polo industrial forte com bairros residenciais e comércio de bairro. O serviço elétrico precisa acompanhar essa mistura.',
     paragrafos: [
-      'Em Jacareí, a maior parte dos projetos envolve áreas extensas: um galpão com pátio de manobras exige câmeras com alcance e visão noturna adequados, além de proteção contra poeira e variação de temperatura. Já o comércio de rua precisa de cobertura de caixa, entrada e estoque, com gravação organizada por setor.',
-      'O dimensionamento correto evita o erro mais comum nesse tipo de obra: comprar câmeras de alta resolução sem infraestrutura de rede e armazenamento compatível. A ARC projeta o conjunto — cabeamento, switches, gravador e acesso remoto — para que o sistema funcione de forma estável por anos.',
+      'No Parque Meia Lua e na região central, é comum encontrar instalações que cresceram junto com o imóvel: circuitos sobrecarregados, quadros sem identificação e emendas fora de padrão. Na indústria, o foco está na continuidade e na proteção de equipamentos.',
+      'A equipe da ARC avalia o que existe hoje, mede a carga e propõe o que precisa ser corrigido. Quando o imóvel está em reforma, o projeto elétrico entra antes da execução para evitar retrabalho.',
     ],
     destaques: [
       {
-        titulo: 'Foco em indústria e logística',
-        texto: 'Cobertura de pátios, docas, balanças e áreas restritas com câmeras adequadas ao ambiente externo.',
+        titulo: 'Diagnóstico antes da obra',
+        texto: 'Levantamento de carga e identificação de riscos antes de fechar o escopo.',
       },
       {
-        titulo: 'Projeto de rede junto com o CFTV',
-        texto: 'Cabeamento estruturado e switches PoE dimensionados para não sobrecarregar a rede da empresa.',
+        titulo: 'Aterramento e DPS',
+        texto: 'Medição de aterramento e proteção contra surtos para equipamentos sensíveis.',
       },
       {
-        titulo: 'Manutenção programada',
-        texto: 'Planos de inspeção periódica para reduzir paradas e manter as gravações auditáveis.',
+        titulo: 'Atendimento regional',
+        texto: 'Base em São José dos Campos, com deslocamento para toda Jacareí.',
       },
     ],
     bairros: [
       'Centro',
-      'Jardim Paraíso',
       'Jardim Califórnia',
-      'Vila Zezé',
-      'Parque Santo Antônio',
-      'Jardim Flórida',
+      'Jardim Paraíso',
       'Cidade Salvador',
-      'Jardim do Marquês',
+      'Parque Meia Lua',
+      'Jardim Colinas',
       'Vila Formosa',
-      'Jardim Santa Marina',
+      'Jardim Primavera',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/controle-de-acesso',
-      '/servicos/alarmes-empresariais',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
-      '/servicos/antenas-antifurto',
+      '/servicos/manutencao-eletrica',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/aterramento-e-dps',
     ],
     faq: [
       {
-        pergunta: 'Vocês atendem indústrias e galpões em Jacareí?',
+        pergunta: 'Vocês fazem manutenção em indústrias de Jacareí?',
         resposta:
-          'Sim. Esse é o perfil mais comum de projeto na cidade: CFTV para pátios e docas, controle de acesso de portaria e integração com alarmes de perímetro.',
+          'Sim, em instalações de baixa tensão. Para média e alta tensão, não executamos o serviço.',
       },
       {
-        pergunta: 'Quanto tempo leva para instalar CFTV em um galpão?',
+        pergunta: 'A ARC instala DPS em quadros existentes?',
         resposta:
-          'Depende da metragem e da infraestrutura existente. Um galpão de porte médio costuma ser executado em poucos dias após a aprovação do projeto e a chegada dos equipamentos.',
+          'Sim. Avaliamos o quadro e o espaço disponível, instalamos o DPS e verificamos a proteção e o aterramento.',
       },
       {
-        pergunta: 'A equipe sai de São José dos Campos?',
+        pergunta: 'Atendem residências na cidade?',
         resposta:
-          'Sim, o atendimento é feito pela filial de São José dos Campos, o que mantém o deslocamento curto e o suporte mais ágil do que contratar uma equipe da capital.',
+          'Sim. Instalação, manutenção, adequação de quadro e iluminação em casas e apartamentos.',
       },
     ],
-    cta: 'Solicite um projeto para Jacareí',
+    cta: 'Solicitar atendimento em Jacareí',
   },
+
   {
     slug: 'taubate',
     nome: 'Taubaté',
@@ -312,71 +290,65 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Vale do Paraíba',
     base: 'São José dos Campos',
     prioridade: 2,
-    title: 'Segurança Eletrônica, Automação e Clínicas em Taubaté | ARC',
+    title: 'Eletricista em Taubaté',
     description:
-      'CFTV, controle de acesso, automação de consultórios e sonorização em Taubaté. Projetos para clínicas, escritórios, comércio e residências, com base em São José dos Campos.',
-    h1: 'Segurança Eletrônica em Taubaté',
+      'Eletricista em Taubaté para instalação elétrica, manutenção, quadros e iluminação LED. Serviços em baixa tensão para empresas, condomínios e residências.',
+    h1: 'Eletricista em Taubaté',
     subtitulo:
-      'Soluções para clínicas, consultórios, escritórios, comércio e residências de Taubaté, com integração entre segurança, automação e áudio.',
+      'Instalação e manutenção elétrica em baixa tensão para o comércio, as indústrias e os condomínios de Taubaté.',
     resumo:
-      'Taubaté reúne um polo universitário, indústrias e um comércio diversificado. A cidade também concentra muitos consultórios e clínicas, que precisam de um equilíbrio específico entre segurança, privacidade e conforto no atendimento.',
+      'Taubaté tem um parque industrial relevante e um comércio tradicional forte. O atendimento elétrico precisa unir agilidade e documentação.',
     paragrafos: [
-      'Em consultórios e clínicas de Taubaté, o projeto de segurança precisa respeitar a LGPD e a privacidade do paciente. Câmeras em recepção e corredores, por exemplo, exigem posicionamento que não capture salas de atendimento, além de sinalização adequada e controle de quem acessa as gravações.',
-      'Para residências e escritórios, a automação entra como diferencial: iluminação por cena, climatização, cortinas e integração com alarme. A ARC projeta esses sistemas em conjunto com a infraestrutura elétrica, evitando retrabalho e obras depois do ambiente pronto.',
+      'Em lojas e restaurantes, o maior problema costuma ser a carga de climatização e a falta de circuitos dedicados. Em condomínios, a manutenção preventiva evita falhas em iluminação de áreas comuns, portões e quadros. Em residências, a adequação de tomadas, DR e aterramento traz segurança para a rotina.',
+      'O atendimento é organizado por etapa: vistoria, proposta, execução e registro dos testes. Em serviços maiores, o projeto elétrico orienta a obra e evita que a instalação seja refeita depois.',
     ],
     destaques: [
       {
-        titulo: 'Especialidade em clínicas e consultórios',
-        texto: 'Projetos que conciliam monitoramento, privacidade do paciente e conformidade com a LGPD.',
+        titulo: 'Comércio e restaurantes',
+        texto: 'Circuitos dedicados para climatização, cozinhas e vitrines, com quadro organizado.',
       },
       {
-        titulo: 'Automação integrada',
-        texto: 'Iluminação, climatização e cortinas automatizadas junto com alarme e controle de acesso.',
+        titulo: 'Iluminação eficiente',
+        texto: 'Troca para LED com setorização e sensores para reduzir o consumo.',
       },
       {
-        titulo: 'Sonorização ambiente',
-        texto: 'Áudio discreto para recepções, consultórios, lojas e residências, com controle por ambiente.',
+        titulo: 'Relatório de testes',
+        texto: 'Registro do que foi medido e executado ao final do serviço.',
       },
     ],
     bairros: [
       'Centro',
       'Jardim das Nações',
-      'Vila São José',
-      'Independência',
-      'Jardim Eulália',
       'Parque Aeroporto',
-      'Vila Costa',
-      'Jardim América',
-      'Chácara Flórida',
-      'Jardim Russi',
+      'Itapeva',
+      'Parque Urupês',
+      'Jardim Eulália',
     ],
     servicos: [
-      '/servicos/automacao-residencial-e-consultorios',
-      '/servicos/cftv-inteligente',
-      '/servicos/controle-de-acesso',
-      '/servicos/sonorizacao-ambiente',
-      '/servicos/alarmes-empresariais',
-      '/servicos/instalacao-eletrica',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/iluminacao-e-eficiencia',
     ],
     faq: [
       {
-        pergunta: 'Vocês fazem automação de consultórios em Taubaté?',
+        pergunta: 'Vocês atendem restaurantes e lojas em Taubaté?',
         resposta:
-          'Sim. Automatizamos iluminação, climatização, cortinas e cenas de atendimento, integrando com controle de acesso e alarme quando necessário.',
+          'Sim. Avaliamos a carga de equipamentos, a necessidade de circuitos dedicados e a proteção do quadro.',
       },
       {
-        pergunta: 'Como funciona o CFTV em clínicas e consultórios?',
+        pergunta: 'A manutenção pode ser contratada de forma recorrente?',
         resposta:
-          'O projeto posiciona câmeras apenas em áreas comuns (recepção, corredores, estacionamento), com sinalização e controle de acesso às gravações, respeitando a privacidade do paciente.',
+          'Sim. Montamos um plano de visitas conforme o porte e o uso da instalação, com escopo e periodicidade definidos.',
       },
       {
-        pergunta: 'Instalam sonorização ambiente em lojas e residências?',
+        pergunta: 'Vocês executam projeto e obra?',
         resposta:
-          'Sim. Projetamos áudio distribuído por zonas, com caixas embutidas ou de sobrepor conforme o acabamento do ambiente.',
+          'Sim, quando o escopo inclui as duas etapas. Também é possível contratar apenas o projeto.',
       },
     ],
-    cta: 'Fale com a equipe sobre Taubaté',
+    cta: 'Solicitar eletricista em Taubaté',
   },
+
   {
     slug: 'cacapava',
     nome: 'Caçapava',
@@ -384,76 +356,64 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Vale do Paraíba',
     base: 'São José dos Campos',
     prioridade: 2,
-    title: 'CFTV e Segurança Eletrônica em Caçapava | ARC Soluções Integradas',
+    title: 'Eletricista em Caçapava',
     description:
-      'Instalação de CFTV, alarmes, controle de acesso e manutenção em Caçapava. Atendimento a indústrias, comércio e condomínios com base em São José dos Campos.',
-    h1: 'Segurança Eletrônica em Caçapava',
+      'Eletricista em Caçapava para instalação, manutenção elétrica e aterramento. Atendimento em baixa tensão para residências, comércios e condomínios da região.',
+    h1: 'Eletricista em Caçapava',
     subtitulo:
-      'Projetos de CFTV, controle de acesso e alarmes para indústrias, comércios e condomínios de Caçapava, com atendimento pela filial de São José dos Campos.',
+      'Serviços elétricos em baixa tensão para casas, chácaras, comércios e condomínios de Caçapava e entorno.',
     resumo:
-      'Caçapava fica entre São José dos Campos e Taubaté, com forte presença industrial e um comércio que atende também as cidades vizinhas. A ARC atende o município a partir da filial de São José dos Campos, o que encurta o deslocamento para vistoria e manutenção.',
+      'Entre São José dos Campos e Taubaté, Caçapava tem uma mistura de área urbana e chácaras — e a instalação elétrica precisa ser pensada para cada caso.',
     paragrafos: [
-      'O perfil industrial de Caçapava exige sistemas pensados para ambientes amplos: pátios, docas, almoxarifados e áreas restritas, muitas vezes com iluminação irregular à noite. Nesses casos, a escolha da câmera e o posicionamento dos pontos pesam mais no resultado do que a quantidade de equipamentos.',
-      'No comércio e nos condomínios da cidade, o foco muda: controle de acesso de portaria, monitoramento de caixa e entrada, e integração com alarme. A ARC faz a vistoria, define o escopo por escrito e executa com equipe própria, mantendo o mesmo responsável técnico da instalação à manutenção.',
+      'Em residências e chácaras, é comum a necessidade de circuitos para bombas, iluminação externa e oficinas. No comércio, o foco é a adequação de quadros e a proteção de equipamentos. Em todos os casos, o aterramento e a proteção contra surtos merecem atenção especial.',
+      'A equipe da ARC atende a cidade a partir da filial de São José dos Campos, com vistoria agendada e proposta detalhada. O serviço é executado com identificação de circuitos e testes antes da entrega.',
     ],
     destaques: [
       {
-        titulo: 'Atendimento regional próximo',
-        texto: 'Base em São José dos Campos, com deslocamento curto para Caçapava e cidades vizinhas do Vale.',
+        titulo: 'Residências e chácaras',
+        texto: 'Circuitos para bombas, iluminação externa e áreas de apoio, com proteção adequada.',
       },
       {
-        titulo: 'Experiência industrial',
-        texto: 'Cobertura de pátios, docas e áreas restritas com equipamentos adequados ao ambiente externo.',
+        titulo: 'Aterramento medido',
+        texto: 'Verificação da resistência de aterramento e correção do que estiver fora do padrão.',
       },
       {
-        titulo: 'Manutenção com histórico',
-        texto: 'Cada chamado registrado, com relatório do que foi verificado e do que foi substituído.',
+        titulo: 'Atendimento agendado',
+        texto: 'Vistoria e execução programadas para não depender de improviso.',
       },
     ],
     bairros: [
       'Centro',
       'Vila Menino Jesus',
-      'Jardim Rafael',
-      'Vila Paraíso',
       'Jardim Caçapava',
-      'Bairro do Padre',
-      'Vila Santa Luzia',
-      'Residencial Aldeia',
-      'Parque Residencial Maria Elmira',
-      'Jardim São José',
+      'Jardim Primavera',
+      'Vila Paraíso',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/controle-de-acesso',
-      '/servicos/alarmes-empresariais',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
-      '/servicos/automacao-residencial-e-consultorios',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/aterramento-e-dps',
     ],
     faq: [
       {
-        pergunta: 'Vocês atendem Caçapava a partir de qual base?',
+        pergunta: 'Atendem chácaras e sítios em Caçapava?',
         resposta:
-          'O atendimento é feito pela filial de São José dos Campos, que fica a poucos quilômetros de Caçapava pela Rodovia Presidente Dutra.',
+          'Sim, dentro da faixa de baixa tensão. Avaliamos a distância, a carga e a proteção necessária para a instalação.',
       },
       {
-        pergunta: 'Atendem indústrias e galpões em Caçapava?',
+        pergunta: 'Vocês emitem laudo de aterramento?',
         resposta:
-          'Sim. Projetos de CFTV para pátios e docas, controle de acesso de portaria e alarme de perímetro são os pedidos mais comuns no município.',
+          'Realizamos a medição e registramos os valores no relatório técnico do serviço.',
       },
       {
-        pergunta: 'Fazem manutenção de CFTV já instalado?',
+        pergunta: 'Qual o prazo para um serviço simples?',
         resposta:
-          'Sim. Avaliamos o sistema existente, apontamos o que pode ser aproveitado e apresentamos proposta de manutenção ou de atualização dos equipamentos.',
-      },
-      {
-        pergunta: 'Atendem condomínios e residências?',
-        resposta:
-          'Sim. Instalamos CFTV em áreas comuns, controle de acesso de portaria e alarmes em casas e apartamentos de Caçapava.',
+          'Serviços simples costumam ser agendados em poucos dias úteis. O prazo é confirmado após a vistoria e o escopo.',
       },
     ],
-    cta: 'Solicite um orçamento em Caçapava',
+    cta: 'Solicitar atendimento em Caçapava',
   },
+
   {
     slug: 'guaratingueta',
     nome: 'Guaratinguetá',
@@ -461,78 +421,64 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Vale do Paraíba',
     base: 'São José dos Campos',
     prioridade: 3,
-    title: 'CFTV e Segurança Eletrônica em Guaratinguetá | ARC',
+    title: 'Eletricista em Guaratinguetá',
     description:
-      'Instalação de CFTV, controle de acesso, alarmes e manutenção em Guaratinguetá. Atendimento a empresas, comércio, escolas e residências, com base em São José dos Campos.',
-    h1: 'Segurança Eletrônica em Guaratinguetá',
+      'Eletricista em Guaratinguetá para instalação elétrica, manutenção, quadros e SPDA. Atendimento em baixa tensão para empresas e residências.',
+    h1: 'Eletricista em Guaratinguetá',
     subtitulo:
-      'Projetos de CFTV, controle de acesso e alarmes para empresas, comércio e residências de Guaratinguetá, com atendimento pela filial de São José dos Campos.',
+      'Instalação e manutenção elétrica em baixa tensão para o comércio, as escolas, os condomínios e as residências de Guaratinguetá.',
     resumo:
-      'Guaratinguetá combina indústria, educação e turismo, por estar próxima de Aparecida e abrigar instituições de ensino e unidades militares. Esse mix pede projetos de segurança diferentes entre si — do controle de acesso em instituições ao CFTV de lojas e restaurantes.',
+      'Guaratinguetá tem um centro comercial ativo e bairros residenciais consolidados. A manutenção preventiva é o caminho mais curto para evitar falhas.',
     paragrafos: [
-      'Em instituições de ensino e empresas, o controle de acesso costuma ser a prioridade: saber quem entra, em qual horário e em quais áreas. Já no comércio e nos restaurantes, o foco fica na prevenção de perdas e no registro de imagens de caixa e entrada, com consulta simples pela equipe.',
-      'A ARC atende Guaratinguetá a partir da filial de São José dos Campos. Antes de orçar, avaliamos a infraestrutura existente e o padrão de uso do imóvel, para indicar o sistema que resolve o problema sem gerar custo desnecessário.',
+      'Em imóveis mais antigos, é comum encontrar quadros sem identificação, tomadas sem aterramento e circuitos que foram sendo acrescentados ao longo dos anos. A adequação começa pelo diagnóstico e passa pelo dimensionamento correto das proteções.',
+      'A ARC atende a cidade a partir da filial de São José dos Campos. Para empresas e condomínios, o serviço pode incluir inspeção periódica, termografia e relatório com prioridades de correção.',
     ],
     destaques: [
       {
-        titulo: 'Cobertura no Vale do Paraíba',
-        texto: 'Atendimento pela filial de São José dos Campos, com agenda de vistoria e manutenção na região.',
+        titulo: 'Adequação de imóveis antigos',
+        texto: 'Substituição de quadros, organização de circuitos e instalação de DR e DPS.',
       },
       {
-        titulo: 'Controle de acesso institucional',
-        texto: 'Experiência com escolas, empresas e áreas restritas que exigem registro de entrada e saída.',
+        titulo: 'Inspeção com relatório',
+        texto: 'Registro fotográfico e medições para orientar a manutenção.',
       },
       {
-        titulo: 'Projeto e execução no mesmo time',
-        texto: 'O responsável técnico do projeto acompanha a instalação e o pós-venda.',
+        titulo: 'SPDA e aterramento',
+        texto: 'Proteção contra descargas e medição de resistência conforme NBR 5419.',
       },
     ],
     bairros: [
       'Centro',
       'Campo do Galvão',
+      'Pedregulho',
       'Jardim do Vale',
       'Vila Paraíba',
-      'Jardim Riveira',
-      'Parque Santa Marta',
-      'Vila Santa Rita',
-      'Jardim Esperança',
-      'Bela Vista',
-      'Jardim Guará',
-      'Vila Áurea',
-      'Jardim Bérico',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/controle-de-acesso',
-      '/servicos/alarmes-empresariais',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
-      '/servicos/sonorizacao-ambiente',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/laudos-e-inspecoes',
     ],
     faq: [
       {
-        pergunta: 'A ARC atende Guaratinguetá?',
+        pergunta: 'Vocês fazem adequação de quadro antigo?',
         resposta:
-          'Sim. Guaratinguetá é atendida pela filial de São José dos Campos, que cobre o Vale do Paraíba até a região de Aparecida e Lorena.',
+          'Sim. Avaliamos a capacidade, o estado dos componentes e a possibilidade de reaproveitamento antes de propor a substituição.',
       },
       {
-        pergunta: 'Vocês fazem controle de acesso para escolas?',
+        pergunta: 'Atendem condomínios?',
         resposta:
-          'Sim. Projetamos controle de acesso de portaria, catracas e registro de visitantes, com integração ao CFTV quando necessário.',
+          'Sim. Áreas comuns, iluminação, quadros e sistemas de proteção podem ser incluídos em contrato de manutenção.',
       },
       {
-        pergunta: 'Atendem comércio e restaurantes?',
+        pergunta: 'A ARC atende alta tensão?',
         resposta:
-          'Sim, com CFTV de caixa e entrada, alarme e sonorização ambiente para salões e áreas externas.',
-      },
-      {
-        pergunta: 'Qual o prazo para uma vistoria?',
-        resposta:
-          'A vistoria é agendada conforme a agenda da filial de São José dos Campos, normalmente em poucos dias úteis após o contato.',
+          'Não. Somente baixa tensão, até 1 kV.',
       },
     ],
-    cta: 'Solicite um orçamento em Guaratinguetá',
+    cta: 'Solicitar eletricista em Guaratinguetá',
   },
+
   {
     slug: 'guararema',
     nome: 'Guararema',
@@ -540,60 +486,64 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Alto Tietê',
     base: 'Guarulhos',
     prioridade: 2,
-    title: 'CFTV e Alarmes em Guararema | ARC Soluções Integradas',
+    title: 'Eletricista em Guararema',
     description:
-      'Instalação de CFTV, alarmes e controle de acesso em Guararema para comércios, pousadas, sítios e residências. Atendimento pela matriz de Guarulhos.',
-    h1: 'Segurança Eletrônica em Guararema',
+      'Eletricista em Guararema para instalação, manutenção e aterramento elétrico. Atendimento em baixa tensão para pousadas, comércios, condomínios e residências.',
+    h1: 'Eletricista em Guararema',
     subtitulo:
-      'Projetos de CFTV, alarme e controle de acesso para o comércio do Centro, pousadas, sítios e residências de Guararema.',
+      'Serviços elétricos em baixa tensão para pousadas, restaurantes, chácaras e residências de Guararema.',
     resumo:
-      'Guararema combina turismo, comércio local e propriedades rurais. Isso pede soluções diferentes das de uma capital: câmeras com alcance para áreas externas, alarmes com sensores de perímetro e instalações discretas que preservem a estética do imóvel.',
+      'Guararema recebe visitantes o ano todo e tem muitas pousadas, restaurantes e chácaras. A instalação elétrica precisa ser segura e discreta.',
     paragrafos: [
-      'Pousadas e restaurantes da cidade recebem público em horários variados e precisam de monitoramento de acessos, estacionamento e áreas comuns, sem transformar o ambiente em um local "vigiado". Já sítios e chácaras demandam sensores de perímetro, iluminação e câmeras que funcionem bem à noite e em áreas sem energia estável.',
-      'A ARC atende Guararema a partir da matriz de Guarulhos. O projeto é dimensionado de acordo com a distância entre os pontos e a disponibilidade de rede, priorizando equipamentos com boa relação entre alcance, consumo e durabilidade.',
+      'Em pousadas e restaurantes, a carga de climatização, aquecimento e cozinha exige circuitos dedicados e quadros com reserva. Em chácaras e residências, a iluminação externa, as bombas e os equipamentos de lazer pedem proteção contra surtos e aterramento em ordem.',
+      'O atendimento é feito a partir da base de Guarulhos, com vistoria agendada. Para locais afastados do centro, avaliamos o deslocamento junto com o escopo.',
     ],
     destaques: [
       {
-        titulo: 'Projetos para pousadas e comércio',
-        texto: 'Monitoramento de acessos e áreas comuns com instalação discreta e integrada à arquitetura.',
+        titulo: 'Pousadas e restaurantes',
+        texto: 'Circuitos para climatização e cozinha, com quadro dimensionado para a operação.',
       },
       {
-        titulo: 'Áreas externas e sítios',
-        texto: 'Câmeras com visão noturna, sensores de perímetro e solução para locais com pouca infraestrutura.',
+        titulo: 'Áreas externas',
+        texto: 'Iluminação, bombas e tomadas externas com proteção adequada.',
       },
       {
-        titulo: 'Suporte na região',
-        texto: 'Atendimento pela matriz de Guarulhos, com agenda de manutenção programada.',
+        titulo: 'Proteção contra surtos',
+        texto: 'DPS e aterramento para reduzir danos a equipamentos sensíveis.',
       },
     ],
-    bairros: ['Centro', 'Nogueira', 'Ipiranga', 'Itapema', 'Lambari', 'São Lourenço', 'Paraíba', 'Luís Carlos'],
+    bairros: [
+      'Centro',
+      'Jardim Dulce',
+      'Bairro do Lambari',
+      'Ipiranga',
+      'Itapema',
+    ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/alarmes-empresariais',
-      '/servicos/controle-de-acesso',
-      '/servicos/sonorizacao-ambiente',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/aterramento-e-dps',
     ],
     faq: [
       {
-        pergunta: 'Vocês atendem sítios e chácaras em Guararema?',
+        pergunta: 'Vocês atendem pousadas e restaurantes em Guararema?',
         resposta:
-          'Sim. Projetamos CFTV e alarme para áreas externas, com sensores de perímetro e câmeras adequadas à baixa luminosidade.',
+          'Sim. Avaliamos a carga da operação e indicamos os circuitos e proteções necessários.',
       },
       {
-        pergunta: 'Atendem o comércio do Centro e dos distritos?',
+        pergunta: 'Atendem chácaras fora do centro?',
         resposta:
-          'Sim, incluindo o Centro e distritos como Luís Carlos, com projeto e instalação pela equipe da ARC.',
+          'Sim, com deslocamento avaliado junto com o escopo do serviço.',
       },
       {
-        pergunta: 'Fazem projetos pequenos, como uma loja ou residência?',
+        pergunta: 'É possível fazer manutenção antes da alta temporada?',
         resposta:
-          'Sim. O dimensionamento é feito pelo número de pontos e área, sem exigir um contrato corporativo de grande porte.',
+          'Sim. Recomendamos programar a inspeção com antecedência para corrigir pontos críticos antes do aumento de movimento.',
       },
     ],
-    cta: 'Solicite um orçamento em Guararema',
+    cta: 'Solicitar atendimento em Guararema',
   },
+
   {
     slug: 'santa-isabel',
     nome: 'Santa Isabel',
@@ -601,69 +551,64 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Alto Tietê',
     base: 'Guarulhos',
     prioridade: 3,
-    title: 'CFTV, Alarmes e Segurança em Santa Isabel | ARC Soluções Integradas',
+    title: 'Eletricista em Santa Isabel',
     description:
-      'Instalação de CFTV, alarmes e controle de acesso em Santa Isabel para comércios, indústrias, sítios e residências. Atendimento pela matriz de Guarulhos.',
-    h1: 'Segurança Eletrônica em Santa Isabel',
+      'Eletricista em Santa Isabel para instalação elétrica, manutenção, quadros e aterramento. Serviços em baixa tensão para residências, comércios e condomínios.',
+    h1: 'Eletricista em Santa Isabel',
     subtitulo:
-      'Soluções de CFTV, alarme e controle de acesso para o comércio, indústrias e propriedades rurais de Santa Isabel.',
+      'Instalação e manutenção elétrica em baixa tensão para residências, comércios, chácaras e condomínios de Santa Isabel.',
     resumo:
-      'Santa Isabel tem um perfil misto: comércio no Centro, indústrias e propriedades rurais espalhadas pelo município. A ARC atende a cidade a partir de Guarulhos, ajustando o projeto ao tipo de imóvel e à distância entre os pontos de monitoramento.',
+      'Santa Isabel cresce com condomínios e chácaras, enquanto o centro mantém o comércio de bairro. Cada tipo de imóvel tem uma necessidade elétrica.',
     paragrafos: [
-      'Em propriedades rurais e sítios, o desafio é cobrir grandes distâncias com poucos pontos de energia e internet instável. Nesses casos, a solução costuma combinar câmeras com transmissão sem fio, gravadores locais e alarme com sensores de perímetro, garantindo registro mesmo quando a conexão falha.',
-      'No comércio e nas pequenas indústrias do município, o foco é prevenção de perdas e controle de acesso a estoques e áreas restritas. A ARC realiza a vistoria, define os pontos e entrega o sistema já configurado para a rotina da equipe.',
+      'Em condomínios, a prioridade costuma ser iluminação de áreas comuns, portões e quadros organizados. Em chácaras, bombas, iluminação externa e oficinas pedem circuitos independentes e proteção adequada. No comércio, a adequação de tomadas e a proteção de equipamentos resolvem boa parte dos problemas.',
+      'A ARC atende a cidade a partir de Guarulhos, com vistoria e proposta detalhada. O serviço inclui identificação de circuitos e testes de funcionamento antes da entrega.',
     ],
     destaques: [
       {
-        titulo: 'Propriedades rurais e sítios',
-        texto: 'Projetos para áreas extensas, com transmissão local e alarme de perímetro.',
+        titulo: 'Condomínios e chácaras',
+        texto: 'Iluminação externa, bombas e circuitos independentes com proteção.',
       },
       {
-        titulo: 'Comércio e pequenas indústrias',
-        texto: 'CFTV de caixa, estoque e acesso, com gravação organizada e consulta simples.',
+        titulo: 'Quadros identificados',
+        texto: 'Organização de circuitos, instalação de DR e DPS e teste de carga.',
       },
       {
-        titulo: 'Atendimento pela matriz',
-        texto: 'Agenda de instalação e manutenção coordenada a partir de Guarulhos.',
+        titulo: 'Atendimento na região',
+        texto: 'Deslocamento a partir da base de Guarulhos, com agenda confirmada.',
       },
     ],
     bairros: [
       'Centro',
-      'Jardim Monte Serrat',
+      'Jardim Cruzeiro',
       'Vila Nova',
-      'Jardim Alvorada',
-      'Bela Vista',
-      'Parque Santa Clara',
-      'Vila Santo Antônio',
-      'Jardim Eldorado',
+      'Bairro dos Prados',
+      'Jardim Primavera',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/alarmes-empresariais',
-      '/servicos/controle-de-acesso',
-      '/servicos/instalacao-eletrica',
-      '/servicos/manutencao-preventiva',
-      '/servicos/antenas-antifurto',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/quadros-e-qgbt',
     ],
     faq: [
       {
-        pergunta: 'Vocês instalam CFTV em sítios e áreas rurais?',
+        pergunta: 'Vocês atendem condomínios em Santa Isabel?',
         resposta:
-          'Sim. Projetamos soluções com câmeras de longo alcance, transmissão sem fio e alarme de perímetro para propriedades com pouca infraestrutura.',
+          'Sim. Áreas comuns, quadros, iluminação e manutenção preventiva podem ser incluídos no escopo.',
       },
       {
-        pergunta: 'Qual o prazo para atendimento em Santa Isabel?',
+        pergunta: 'O serviço inclui a troca de quadro?',
         resposta:
-          'O agendamento é feito conforme a agenda da equipe da matriz de Guarulhos. Vistorias normalmente são programadas em poucos dias úteis.',
+          'Quando necessário, sim. Avaliamos a capacidade e a condição do quadro antes de indicar a substituição.',
       },
       {
-        pergunta: 'Fazem manutenção de alarmes já instalados?',
+        pergunta: 'Vocês trabalham com alta tensão?',
         resposta:
-          'Sim, realizamos diagnóstico do sistema existente e proposta de manutenção ou substituição dos equipamentos com defeito.',
+          'Não. A atuação é exclusivamente em baixa tensão, até 1 kV.',
       },
     ],
-    cta: 'Fale com a equipe sobre Santa Isabel',
+    cta: 'Solicitar atendimento em Santa Isabel',
   },
+
   {
     slug: 'aparecida',
     nome: 'Aparecida',
@@ -671,71 +616,64 @@ export const cidadesAtendimento: CidadeAtendimento[] = [
     regiao: 'Vale do Paraíba',
     base: 'São José dos Campos',
     prioridade: 3,
-    title: 'Segurança Eletrônica e Sonorização em Aparecida | ARC',
+    title: 'Eletricista em Aparecida',
     description:
-      'CFTV, controle de acesso e sonorização ambiente em Aparecida para lojas, hotéis, restaurantes e comércios do turismo religioso. Base em São José dos Campos.',
-    h1: 'Segurança Eletrônica em Aparecida',
+      'Eletricista em Aparecida para instalação elétrica, manutenção e iluminação. Atendimento em baixa tensão para hotéis, pousadas, comércios e residências.',
+    h1: 'Eletricista em Aparecida',
     subtitulo:
-      'Projetos de CFTV, controle de acesso e áudio ambiente para o comércio, hotéis e restaurantes de Aparecida.',
+      'Serviços elétricos em baixa tensão para o comércio, a rede hoteleira e as residências de Aparecida.',
     resumo:
-      'Aparecida recebe fluxo intenso de visitantes ao longo de todo o ano, especialmente em datas religiosas. Para lojas, hotéis e restaurantes, isso significa picos de público que exigem monitoramento eficiente e som ambiente bem distribuído.',
+      'Aparecida recebe grande fluxo de visitantes. Hotéis, pousadas, restaurantes e lojas precisam de instalações que aguentem a temporada sem falhas.',
     paragrafos: [
-      'No comércio próximo ao Santuário, o CFTV precisa cobrir caixa, entrada e estoque com gravação que permita consulta rápida em caso de divergência. Já hotéis e restaurantes se beneficiam de sonorização ambiente por zonas, com volume e programação diferentes para recepção, salão e áreas externas.',
-      'A ARC atende Aparecida a partir da filial de São José dos Campos, com projeto técnico e equipe própria. O dimensionamento considera o movimento nos períodos de maior fluxo, para que o sistema não fique sobrecarregado nas datas de pico.',
+      'A operação hoteleira e comercial exige atenção à carga de climatização, chuveiros, cozinhas e iluminação. Circuitos dedicados e quadros organizados evitam desarmes e aquecimento nos períodos de maior movimento. Em residências, a manutenção preventiva e a proteção contra surtos completam o cuidado.',
+      'A equipe atende a cidade a partir de São José dos Campos, com vistoria e proposta. Para hotéis e pousadas, é possível programar o serviço fora da temporada para reduzir o impacto na operação.',
     ],
     destaques: [
       {
-        titulo: 'Comércio e turismo',
-        texto: 'Monitoramento pensado para lojas com grande circulação e picos sazonais de público.',
+        titulo: 'Hotéis e pousadas',
+        texto: 'Circuitos para climatização, chuveiros e cozinha, com quadro dimensionado.',
       },
       {
-        titulo: 'Sonorização para hotéis e restaurantes',
-        texto: 'Áudio distribuído por zonas, com controle independente de volume e fonte.',
+        titulo: 'Comércio e iluminação',
+        texto: 'Iluminação LED, setorização e manutenção para manter a operação funcionando.',
       },
       {
-        titulo: 'Base no Vale do Paraíba',
-        texto: 'Atendimento pela filial de São José dos Campos, com suporte na região.',
+        titulo: 'Manutenção fora da temporada',
+        texto: 'Agenda programada para não atrapalhar o movimento de hóspedes e clientes.',
       },
     ],
     bairros: [
       'Centro',
-      'Jardim Rutinga',
-      'Santa Rita',
-      'Ponte Alta',
-      'Jardim Boa Vista',
-      'Vila Mariana',
-      'Itaguaçu',
-      'Jardim Aparecida',
+      'Jardim São Paulo',
+      'Porto Itaguaçu',
+      'Vila Nova',
     ],
     servicos: [
-      '/servicos/cftv-inteligente',
-      '/servicos/antenas-antifurto',
-      '/servicos/controle-de-acesso',
-      '/servicos/sonorizacao-ambiente',
-      '/servicos/alarmes-empresariais',
-      '/servicos/instalacao-eletrica',
+      '/servicos/instalacao-eletrica-baixa-tensao',
+      '/servicos/manutencao-eletrica',
+      '/servicos/iluminacao-e-eficiencia',
     ],
     faq: [
       {
-        pergunta: 'Vocês atendem lojas e hotéis em Aparecida?',
+        pergunta: 'Vocês atendem hotéis e pousadas em Aparecida?',
         resposta:
-          'Sim. Atendemos o comércio do Centro e região do Santuário, além de hotéis, pousadas e restaurantes, com CFTV, controle de acesso e sonorização.',
+          'Sim. Avaliamos a carga da operação e indicamos os circuitos, proteções e adequações necessárias.',
       },
       {
-        pergunta: 'Instalam sonorização ambiente em restaurantes?',
+        pergunta: 'É possível fazer manutenção fora da temporada?',
         resposta:
-          'Sim, com projeto de caixas e potência por ambiente, controle de volume por zona e integração com fontes de música.',
+          'Sim. Recomendamos programar com antecedência para reduzir o impacto no movimento.',
       },
       {
-        pergunta: 'O suporte é feito da filial de São José dos Campos?',
+        pergunta: 'Vocês emitem laudo elétrico?',
         resposta:
-          'Sim. Aparecida é atendida pela filial de São José dos Campos, o que mantém o deslocamento curto para vistorias e manutenção.',
+          'Sim. Realizamos inspeção, medições e relatório com as não conformidades e prioridades.',
       },
     ],
-    cta: 'Solicite um orçamento em Aparecida',
+    cta: 'Solicitar atendimento em Aparecida',
   },
 ];
 
-export const cidadesPorSlug = Object.fromEntries(
-  cidadesAtendimento.map((cidade) => [cidade.slug, cidade]),
-) as Record<string, CidadeAtendimento>;
+export const cidadesPorSlug: Record<string, CidadeAtendimento> = Object.fromEntries(
+  cidadesAtendimento.map((cidade) => [cidade.slug, cidade])
+);

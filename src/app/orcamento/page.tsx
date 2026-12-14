@@ -1,125 +1,129 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { Send, MapPin, Phone, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { Mail, MapPin, Phone, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
+import QuoteForm from '@/components/QuoteForm';
+import WhatsAppIcon from '@/components/WhatsAppIcon';
+import { site, whatsappLink } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Solicitar Orçamento | ARC Soluções Integradas',
-  description: 'Fale com nossos especialistas comerciais e receba uma proposta personalizada para a segurança da sua empresa.',
+  title: 'Solicitar Orçamento de Serviço Elétrico',
+  description:
+    'Solicite orçamento de instalação elétrica, manutenção, SPDA, aterramento ou laudo. Atendimento em baixa tensão para empresas, condomínios e residências.',
+  alternates: { canonical: '/orcamento' },
 };
 
-export default function Orcamento() {
+export default function OrcamentoPage() {
   return (
     <>
-      <section style={{ padding: '8rem 0 6rem 0', background: 'var(--c-bg-light)', borderBottom: '1px solid var(--c-border-light)' }}>
+      <section className="page-hero" style={{ paddingBottom: '3.5rem' }}>
         <div className="container">
-          <div className="grid grid-cols-2" style={{ gap: '5rem', alignItems: 'flex-start' }}>
-            
-            {/* Formulario */}
-            <div className="premium-card" style={{ padding: '3.5rem' }}>
-              <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem', color: 'var(--c-dark-blue)' }}>Solicitar <span className="text-primary">Orçamento</span></h1>
-              <p style={{ color: 'var(--c-metallic)', marginBottom: '2.5rem' }}>Preencha os dados abaixo e nosso time de engenharia comercial entrará em contato em até 24 horas úteis.</p>
-              
-              <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <div className="grid grid-cols-2" style={{ gap: '1.5rem' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>Nome Completo *</label>
-                    <input type="text" required style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none' }} placeholder="João Silva" />
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>Cargo</label>
-                    <input type="text" style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none' }} placeholder="Diretor de Prevenção de Perdas" />
-                  </div>
-                </div>
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Início</Link>
+            <span>/</span>
+            <span className="current">Orçamento</span>
+          </nav>
 
-                <div className="grid grid-cols-2" style={{ gap: '1.5rem' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>E-mail Corporativo *</label>
-                    <input type="email" required style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none' }} placeholder="joao@empresa.com.br" />
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                    <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>Telefone / WhatsApp *</label>
-                    <input type="tel" required style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none' }} placeholder="(11) 99999-9999" />
-                  </div>
-                </div>
+          <span className="hero-badge">
+            <ShieldCheck size={15} /> Orçamento em baixa tensão
+          </span>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>Nome da Empresa *</label>
-                  <input type="text" required style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none' }} placeholder="Nome Fantasia ou Razão Social" />
-                </div>
+          <h1>Solicitar orçamento</h1>
+          <p>
+            Conte o que você precisa. A solicitação vai direto para o WhatsApp da equipe e retornamos em
+            até 24 horas úteis.
+          </p>
+        </div>
+      </section>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>Solução de Interesse</label>
-                  <select style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none' }}>
-                    <option value="">Selecione uma opção</option>
-                    <option value="cftv">CFTV Corporativo</option>
-                    <option value="antifurto">Antenas Antifurto</option>
-                    <option value="acesso">Controle de Acesso</option>
-                    <option value="manutencao">Manutenção Preventiva</option>
-                    <option value="projeto-completo">Projeto Completo para Loja</option>
-                  </select>
-                </div>
+      <section className="section section--white" style={{ paddingTop: '2.5rem' }}>
+        <div className="container">
+          <div className="split" style={{ alignItems: 'flex-start', gap: '3rem' }}>
+            <QuoteForm />
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <label style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-dark-blue)' }}>Detalhes do Projeto</label>
-                  <textarea rows={4} style={{ width: '100%', padding: '1rem', background: 'var(--c-white)', border: '1px solid var(--c-border-light)', borderRadius: '8px', color: 'var(--c-dark-blue)', outline: 'none', resize: 'vertical' }} placeholder="Descreva brevemente a sua necessidade, quantidade de lojas, ou desafio atual..."></textarea>
-                </div>
-
-                <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '1rem', marginTop: '1rem', fontSize: '1.125rem' }}>
-                  Enviar Solicitação <Send size={18} />
-                </button>
-              </form>
-            </div>
-
-            {/* Informações de Contato Direto */}
-            <div style={{ padding: '2rem 0' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <span style={{ width: '30px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-                <span style={{ color: 'var(--c-blue-primary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.875rem' }}>Contato Direto</span>
-              </div>
-              <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--c-dark-blue)' }}>Atendimento <span className="text-primary">Especializado</span></h2>
-              <p style={{ color: 'var(--c-metallic)', marginBottom: '3rem', fontSize: '1.125rem', lineHeight: 1.8 }}>
-                Entendemos que projetos corporativos exigem agilidade e expertise. Nossa equipe técnica está pronta para dimensionar e propor a arquitetura ideal para a sua rede.
+            <aside>
+              <span className="eyebrow">Contato direto</span>
+              <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>
+                Prefere falar agora?
+              </h2>
+              <p style={{ color: 'var(--muted)', lineHeight: 1.8, marginBottom: '2rem' }}>
+                Para urgências, envie uma mensagem com foto do quadro e a descrição do problema. Para
+                projetos, o formulário ajuda a organizar as informações.
               </p>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-                <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: 'rgba(0,86,210,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', flexShrink: 0 }}>
-                    <Phone size={24} />
-                  </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem' }}>
+                <div className="contact-item">
+                  <span className="icon-box">
+                    <Phone size={20} />
+                  </span>
                   <div>
-                    <h4 style={{ fontSize: '1.125rem', marginBottom: '0.25rem', color: 'var(--c-dark-blue)' }}>Telefone / WhatsApp</h4>
-                    <p style={{ color: 'var(--c-metallic)', fontSize: '1.125rem', fontWeight: 600 }}>
-                      <a href="https://wa.me/5511973098174" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>(11) 97309-8174</a>
-                    </p>
-                    <p style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>Atendimento ágil para todo o Brasil</p>
+                    <h4>Telefone / WhatsApp</h4>
+                    <a href={whatsappLink()} target="_blank" rel="noreferrer">
+                      {site.phone.display}
+                    </a>
+                    <small>Atendimento em dias úteis</small>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: 'rgba(0,86,210,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', flexShrink: 0 }}>
-                    <Mail size={24} />
-                  </div>
+                <div className="contact-item">
+                  <span className="icon-box">
+                    <Mail size={20} />
+                  </span>
                   <div>
-                    <h4 style={{ fontSize: '1.125rem', marginBottom: '0.25rem', color: 'var(--c-dark-blue)' }}>E-mail Comercial</h4>
-                    <p style={{ color: 'var(--c-metallic)', fontSize: '1.125rem', fontWeight: 600 }}>
-                      <a href="mailto:arcsolucoesintegradas@gmail.com" style={{ color: 'inherit' }}>arcsolucoesintegradas@gmail.com</a>
-                    </p>
-                    <p style={{ color: 'var(--c-metallic-light)', fontSize: '0.875rem' }}>Retorno estimado em até 24h</p>
+                    <h4>E-mail</h4>
+                    <a href={`mailto:${site.email}`}>{site.email}</a>
+                    <small>Retorno em até 24h úteis</small>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '56px', height: '56px', borderRadius: '16px', background: 'rgba(0,86,210,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', flexShrink: 0 }}>
-                    <MapPin size={24} />
-                  </div>
+                <div className="contact-item">
+                  <span className="icon-box">
+                    <MapPin size={20} />
+                  </span>
                   <div>
-                    <h4 style={{ fontSize: '1.125rem', marginBottom: '0.25rem', color: 'var(--c-dark-blue)' }}>Sede / Escritório</h4>
-                    <p style={{ color: 'var(--c-metallic)', lineHeight: 1.6 }}>Alameda Yayá<br/>Guarulhos - SP</p>
+                    <h4>Bases operacionais</h4>
+                    <p>
+                      {site.address.street} — {site.address.city}, {site.address.state}
+                      <br />
+                      Filial: {site.branch.city}, {site.branch.state}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="contact-item">
+                  <span className="icon-box">
+                    <Clock size={20} />
+                  </span>
+                  <div>
+                    <h4>Horário</h4>
+                    <p>{site.hours}</p>
+                    <small>{site.emergency}</small>
                   </div>
                 </div>
               </div>
-            </div>
 
+              <div className="callout" style={{ marginTop: '2rem' }}>
+                <ShieldCheck size={18} />
+                <span>
+                  <strong>Somente baixa tensão (até 1 kV).</strong> Não executamos serviços em média ou
+                  alta tensão.
+                </span>
+              </div>
+
+              <a
+                href={whatsappLink('Olá! Preciso de um orçamento de serviço elétrico.')}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary btn-block"
+                style={{ marginTop: '1.5rem' }}
+              >
+                <WhatsAppIcon size={18} color="#ffffff" /> Chamar no WhatsApp
+              </a>
+
+              <Link href="/servicos" className="btn btn-outline btn-block" style={{ marginTop: '0.7rem' }}>
+                Ver serviços <ArrowRight size={16} />
+              </Link>
+            </aside>
           </div>
         </div>
       </section>

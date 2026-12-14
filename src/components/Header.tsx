@@ -1,65 +1,90 @@
 'use client';
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import React, { useEffect, useState } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
+import Link from 'next/link';
+import Logo from './Logo';
+
+const links = [
+  { href: '/', label: 'Início' },
+  { href: '/servicos', label: 'Serviços' },
+  { href: '/servicos/spda-para-raios', label: 'SPDA' },
+  { href: '/sobre-a-empresa', label: 'Empresa' },
+  { href: '/cobertura-nacional', label: 'Regiões' },
+  { href: '/contato', label: 'Contato' },
+];
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false);
+    }
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
-    <header className="header">
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', position: 'relative', zIndex: 1001 }}>
-          <Image 
-            src="/images/logo_arc.png" 
-            alt="ARC Soluções Integradas" 
-            width={160} 
-            height={55} 
-            style={{ height: '46px', width: 'auto', objectFit: 'contain' }} 
-            priority 
-          />
-        </Link>
-        
-        {/* Desktop Nav */}
-        <nav className="desktop-nav">
-          <Link href="/" className="nav-link">Home</Link>
-          <Link href="/sobre-a-empresa" className="nav-link">Empresa</Link>
-          <Link href="/servicos" className="nav-link">Soluções</Link>
-          <Link href="/cobertura-nacional" className="nav-link">Cobertura</Link>
-          <Link href="/contato" className="nav-link">Contato</Link>
-          
-          <Link href="/orcamento" className="btn btn-primary" style={{ padding: '0.6rem 1.5rem', fontSize: '0.875rem' }}>
-            <Phone size={16} />
-            Orçamento
-          </Link>
-        </nav>
+    <>
+      <header className="header">
+        <div className="container header-inner">
+          <Logo />
 
-        {/* Mobile Toggle */}
-        <button 
-          className="mobile-toggle"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle Menu"
-          style={{ position: 'relative', zIndex: 1001 }}
-        >
-          {isMenuOpen ? <X size={32} /> : <Menu size={32} />}
-        </button>
-
-        {/* Mobile Nav Overlay */}
-        <div className={`mobile-nav ${isMenuOpen ? 'open' : ''}`}>
-          <nav>
-            <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
-            <Link href="/sobre-a-empresa" onClick={() => setIsMenuOpen(false)}>Empresa</Link>
-            <Link href="/servicos" onClick={() => setIsMenuOpen(false)}>Soluções</Link>
-            <Link href="/cobertura-nacional" onClick={() => setIsMenuOpen(false)}>Cobertura</Link>
-            <Link href="/contato" onClick={() => setIsMenuOpen(false)}>Contato</Link>
-            <Link href="/orcamento" className="btn btn-primary" onClick={() => setIsMenuOpen(false)}>
-              Solicitar Orçamento
+          <nav className="desktop-nav" aria-label="Navegação principal">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} className="nav-link">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/orcamento" className="btn btn-primary btn-sm">
+              <Phone size={15} />
+              Orçamento
             </Link>
           </nav>
+
+          <button
+            type="button"
+            className="mobile-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+          >
+            {open ? <X size={28} /> : <Menu size={28} />}
+          </button>
         </div>
+      </header>
+
+      <div
+        id="menu-mobile"
+        className={`mobile-nav${open ? ' open' : ''}`}
+        aria-hidden={!open}
+      >
+        <nav aria-label="Navegação mobile">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/orcamento" className="btn btn-primary" onClick={() => setOpen(false)}>
+            Solicitar orçamento
+          </Link>
+        </nav>
+        <p className="mobile-nav-note">
+          Atendimento exclusivo em baixa tensão (até 1 kV).
+          <br />
+          Guarulhos · São José dos Campos e região.
+        </p>
       </div>
-    </header>
+    </>
   );
 }

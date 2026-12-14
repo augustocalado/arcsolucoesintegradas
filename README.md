@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARC Soluções Elétricas
 
-## Getting Started
+Site institucional da ARC Soluções Elétricas — instalação, manutenção e SPDA em baixa tensão.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router + Turbopack)
+- React 19 + TypeScript
+- CSS global com design system próprio (`src/app/globals.css`)
+- Ícones `lucide-react`
+
+## Como rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # build de produção
+npm run start   # servir o build
+npm run lint    # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estrutura
 
-## Learn More
+```
+src/
+  app/
+    page.tsx                    # Home
+    servicos/                   # Lista + páginas dinâmicas /servicos/[slug]
+    atendimento/                # Regiões + páginas /atendimento/[cidade]
+    orcamento/                  # Formulário (envia para o WhatsApp)
+    contato/                    # Canais de contato
+    sobre-a-empresa/            # Institucional
+    cobertura-nacional/         # Regiões atendidas
+    sitemap.ts / robots.ts      # SEO
+  components/                   # Header, Footer, formulário, ícones, logo
+  data/
+    site.ts                     # Marca, domínio, contatos e áreas atendidas
+    seo-pages.ts                # Conteúdo/SEO dos serviços
+    atendimento.ts              # Conteúdo/SEO das cidades
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Onde alterar dados
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Marca, domínio, telefone, e-mail, endereço e cidades:** `src/data/site.ts`
+- **Serviços (título, descrição, escopo, FAQ):** `src/data/seo-pages.ts`
+- **Cidades (texto local, bairros, FAQ):** `src/data/atendimento.ts`
+- **Cores e tipografia:** variáveis no topo de `src/app/globals.css`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Posicionamento
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A atuação é **exclusiva em baixa tensão (até 1 kV)**. O site deixa explícito que não são executados
+serviços em média ou alta tensão, subestações ou intervenções na rede da concessionária.

@@ -1,87 +1,190 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { MapPin, Truck, Clock, ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Clock, MapPin, Navigation, ShieldCheck, Truck } from 'lucide-react';
+import { cidadesAtendimento } from '@/data/atendimento';
+import { site, whatsappLink, quoteMessage } from '@/data/site';
 
 export const metadata: Metadata = {
-  title: 'Cobertura Nacional | ARC Soluções Integradas',
-  description: 'Atendimento e suporte técnico em todo o território nacional. Estrutura logística e técnica preparada para atender redes varejistas em qualquer estado do Brasil.',
+  title: 'Regiões Atendidas',
+  description:
+    'Bases em Guarulhos e São José dos Campos para atendimento elétrico na Grande São Paulo, Alto Tietê e Vale do Paraíba. Instalação, manutenção e SPDA em baixa tensão.',
+  alternates: { canonical: '/cobertura-nacional' },
 };
 
-export default function CoberturaNacional() {
+export default function CoberturaPage() {
+  const vale = cidadesAtendimento.filter((cidade) => cidade.base === 'São José dos Campos');
+  const guarulhos = cidadesAtendimento.filter((cidade) => cidade.base === 'Guarulhos');
+
   return (
     <>
-      <section style={{ padding: '8rem 0 4rem 0', background: 'var(--c-bg-light)', borderBottom: '1px solid var(--c-border-light)' }}>
+      <section className="page-hero">
         <div className="container">
-          <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-            <h1 style={{ fontSize: '3.5rem', marginBottom: '1.5rem', color: 'var(--c-dark-blue)' }}>Cobertura <span className="text-primary">Nacional</span></h1>
-            <p style={{ fontSize: '1.25rem', color: 'var(--c-metallic)' }}>Sua operação protegida, não importa onde esteja. Capilaridade técnica para atender filiais em todos os estados do Brasil.</p>
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Início</Link>
+            <span>/</span>
+            <span className="current">Regiões</span>
+          </nav>
+
+          <span className="hero-badge">
+            <MapPin size={15} /> Guarulhos · São José dos Campos
+          </span>
+
+          <h1>Duas bases, atendimento regional</h1>
+          <p>
+            Matriz em Guarulhos e filial em São José dos Campos para atender a Grande São Paulo, o Alto
+            Tietê e o Vale do Paraíba com deslocamento mais curto e agenda organizada.
+          </p>
+
+          <div className="btn-row" style={{ marginTop: '2rem' }}>
+            <Link href="/orcamento" className="btn btn-accent">
+              Verificar atendimento <ArrowRight size={17} />
+            </Link>
+            <a
+              href={whatsappLink(quoteMessage('Gostaria de confirmar o atendimento na minha cidade.'))}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-ghost-light"
+            >
+              Falar no WhatsApp
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="section-padding" style={{ background: 'var(--c-white)' }}>
+      <section className="section section--white">
         <div className="container">
-          <div className="grid grid-cols-2" style={{ gap: '5rem', alignItems: 'center' }}>
+          <div className="split" style={{ alignItems: 'flex-start' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                <span style={{ width: '30px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-                <span style={{ color: 'var(--c-blue-primary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.875rem' }}>Alcance Enterprise</span>
-              </div>
-              <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem', color: 'var(--c-dark-blue)' }}>Onde você estiver, a <span className="text-primary">ARC Soluções Integradas</span> está.</h2>
-              <p style={{ color: 'var(--c-metallic)', marginBottom: '1.5rem', lineHeight: 1.8, fontSize: '1.125rem' }}>
-                Gerenciar a segurança de dezenas ou centenas de filiais espalhadas pelo país é um desafio complexo. Contratar fornecedores locais gera inconsistência técnica, variação de preços e dificuldade na gestão de SLAs.
+              <span className="eyebrow">Como funciona</span>
+              <h2 style={{ marginBottom: '1.2rem' }}>
+                Onde você estiver, o processo é o mesmo
+              </h2>
+              <p style={{ color: 'var(--muted)', lineHeight: 1.8, marginBottom: '1.8rem' }}>
+                A base muda o tempo de deslocamento, não o padrão do serviço. Toda solicitação passa por
+                triagem, vistoria quando necessário, proposta com escopo e execução com teste.
               </p>
-              <p style={{ color: 'var(--c-metallic)', marginBottom: '2.5rem', lineHeight: 1.8, fontSize: '1.125rem' }}>
-                A ARC Soluções Integradas resolve esse problema atuando como seu parceiro único de tecnologia. Com bases operacionais e parceiros homologados em todas as regiões do Brasil, padronizamos a infraestrutura da sua empresa.
-              </p>
-              
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                <li style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(0,86,210,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', flexShrink: 0 }}>
-                    <MapPin size={20} />
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: '1.25rem', marginBottom: '0.25rem', color: 'var(--c-dark-blue)' }}>Presença em 26 Estados + DF</h4>
-                    <p style={{ color: 'var(--c-metallic)', fontSize: '1rem' }}>Técnicos homologados nas principais capitais e cidades polo.</p>
-                  </div>
+
+              <ul className="feature-list" style={{ gap: '1.1rem' }}>
+                <li>
+                  <MapPin size={18} />
+                  <span><strong>Duas bases próprias:</strong> matriz em Guarulhos e filial em São José dos Campos.</span>
                 </li>
-                <li style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(0,86,210,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', flexShrink: 0 }}>
-                    <Truck size={20} />
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: '1.25rem', marginBottom: '0.25rem', color: 'var(--c-dark-blue)' }}>Logística Eficiente</h4>
-                    <p style={{ color: 'var(--c-metallic)', fontSize: '1rem' }}>Centros de distribuição estratégicos para envio rápido de peças e equipamentos de reposição (RMA).</p>
-                  </div>
+                <li>
+                  <Truck size={18} />
+                  <span><strong>Deslocamento regional:</strong> atendimento na Grande São Paulo, Alto Tietê e Vale do Paraíba.</span>
                 </li>
-                <li style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(0,86,210,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', flexShrink: 0 }}>
-                    <Clock size={20} />
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: '1.25rem', marginBottom: '0.25rem', color: 'var(--c-dark-blue)' }}>SLA Padronizado</h4>
-                    <p style={{ color: 'var(--c-metallic)', fontSize: '1rem' }}>Contratos com tempos de resposta bem definidos, independente da região da filial afetada.</p>
-                  </div>
+                <li>
+                  <Clock size={18} />
+                  <span><strong>Agenda confirmada:</strong> data e janela de atendimento informadas antes da visita.</span>
+                </li>
+                <li>
+                  <ShieldCheck size={18} />
+                  <span><strong>Baixa tensão:</strong> atuação exclusiva até 1 kV, conforme NBR 5410 e NR-10.</span>
                 </li>
               </ul>
             </div>
 
-            <div className="premium-card" style={{ padding: '3rem', textAlign: 'center', border: 'none', background: 'var(--c-bg-light)' }}>
-              <div style={{ width: '100%', height: '450px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--c-white)', borderRadius: '16px', border: '1px solid var(--c-border-light)', boxShadow: '0 10px 25px rgba(0,0,0,0.05)' }}>
-                <div style={{ textAlign: 'center', padding: '2rem' }}>
-                  <MapPin size={64} color="var(--c-blue-primary)" style={{ margin: '0 auto 1.5rem auto' }} />
-                  <h3 style={{ color: 'var(--c-dark-blue)', fontSize: '1.5rem', marginBottom: '0.5rem' }}>Duas bases operacionais</h3>
-                  <p style={{ color: 'var(--c-metallic)', fontSize: '1rem', fontWeight: 500, marginBottom: '0.5rem' }}>Matriz Guarulhos · Filial São José dos Campos</p>
-                  <p style={{ color: 'var(--c-metallic)', fontSize: '0.95rem', marginBottom: '1.75rem' }}>
-                    São Paulo, Vale do Paraíba, Alto Tietê e região do aeroporto.
-                  </p>
-                  <Link href="/atendimento" className="btn btn-primary" style={{ padding: '0.875rem 1.75rem' }}>
-                    Ver cidades atendidas
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
+            <div className="card" style={{ padding: '2.4rem' }}>
+              <span className="icon-box icon-box--ink">
+                <Navigation size={26} />
+              </span>
+              <h3 style={{ fontSize: '1.5rem', marginBottom: '0.8rem' }}>Sua cidade não está na lista?</h3>
+              <p style={{ marginBottom: '1.5rem' }}>
+                Envie a localização e o tipo de serviço. Verificamos a viabilidade e informamos o
+                deslocamento antes de qualquer compromisso.
+              </p>
+
+              <div className="chip-row" style={{ marginBottom: '1.5rem' }}>
+                {cidadesAtendimento.slice(0, 6).map((cidade) => (
+                  <span className="chip" key={cidade.slug}>{cidade.nome}</span>
+                ))}
               </div>
+
+              <a
+                href={whatsappLink('Olá! Gostaria de saber se vocês atendem na minha cidade.')}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary btn-block"
+              >
+                Consultar minha região
+              </a>
+              <p style={{ marginTop: '1rem', fontSize: '0.8rem', color: 'var(--muted-light)' }}>
+                {site.phone.display} · {site.hours}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">Cidades</span>
+            <h2>Onde a ARC atende</h2>
+            <p>
+              Clique na cidade para ver bairros, serviços mais procurados e perguntas frequentes.
+            </p>
+          </div>
+
+          <div className="split" style={{ alignItems: 'flex-start' }}>
+            <div>
+              <h3 style={{ fontSize: '1.4rem', marginBottom: '0.3rem' }}>Vale do Paraíba</h3>
+              <p style={{ color: 'var(--brand)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.2rem' }}>
+                Filial São José dos Campos
+              </p>
+              <div className="grid grid-2" style={{ gap: '0.75rem' }}>
+                {vale.map((cidade) => (
+                  <Link key={cidade.slug} href={`/atendimento/${cidade.slug}`} className="card" style={{ padding: '1.2rem 1.3rem', flexDirection: 'row', alignItems: 'center', gap: '0.7rem' }}>
+                    <MapPin size={16} color="var(--brand)" />
+                    <span style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '0.92rem' }}>{cidade.nome}</span>
+                    <ArrowRight size={14} style={{ marginLeft: 'auto', color: 'var(--brand)' }} />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 style={{ fontSize: '1.4rem', marginBottom: '0.3rem' }}>Grande São Paulo e Alto Tietê</h3>
+              <p style={{ color: 'var(--brand)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.2rem' }}>
+                Matriz Guarulhos
+              </p>
+              <div className="grid grid-2" style={{ gap: '0.75rem' }}>
+                {guarulhos.map((cidade) => (
+                  <Link key={cidade.slug} href={`/atendimento/${cidade.slug}`} className="card" style={{ padding: '1.2rem 1.3rem', flexDirection: 'row', alignItems: 'center', gap: '0.7rem' }}>
+                    <MapPin size={16} color="var(--brand)" />
+                    <span style={{ color: 'var(--ink)', fontWeight: 600, fontSize: '0.92rem' }}>{cidade.nome}</span>
+                    <ArrowRight size={14} style={{ marginLeft: 'auto', color: 'var(--brand)' }} />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="callout" style={{ marginTop: '2.5rem' }}>
+            <Check size={18} />
+            <span>
+              O deslocamento é confirmado junto com o escopo. Atendimentos fora da região podem ser
+              avaliados conforme a demanda e a agenda.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--white">
+        <div className="container">
+          <div className="cta-panel">
+            <h2>Atendimento elétrico com agenda previsível</h2>
+            <p>
+              Solicite uma vistoria técnica em Guarulhos, São José dos Campos ou nas cidades do entorno.
+            </p>
+            <div className="btn-row">
+              <Link href="/orcamento" className="btn btn-accent">
+                Solicitar orçamento <ArrowRight size={17} />
+              </Link>
+              <Link href="/atendimento" className="btn btn-ghost-light">
+                Ver cidades
+              </Link>
             </div>
           </div>
         </div>

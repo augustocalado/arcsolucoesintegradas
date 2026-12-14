@@ -1,241 +1,410 @@
-// Dados de SEO/conteúdo das páginas de serviço (usado também no sitemap)
-export const seoPages: Record<string, { 
-  title: string, 
-  desc: string, 
-  h1: string, 
-  subtitle: string, 
-  keywords: string, 
-  schema: string, 
-  heroImage?: string, 
-  heroPosition?: string, 
-  heroSize?: string,
-  aboutTitle: string,
-  aboutText: string,
-  features: string[]
-}> = {
-  'instalacao-de-cftv-corporativo': {
-    title: 'Instalação de CFTV Corporativo | C5S Security',
-    desc: 'Projetos e instalação de CFTV para empresas e varejo. Câmeras IP, análise inteligente de vídeo e alta resolução. Empresa especializada com cobertura nacional.',
-    h1: 'Instalação de CFTV Corporativo',
-    subtitle: 'Tecnologia de ponta em videomonitoramento para proteger os ativos da sua empresa contra perdas e intrusões.',
-    keywords: 'instalação de cftv corporativo, empresa de CFTV, CFTV para empresas, segurança eletrônica, monitoramento de vídeo',
+// Conteúdo e SEO das páginas de serviço.
+// As páginas /servicos/[slug] são geradas a partir deste arquivo.
+
+export type ServiceIconKey =
+  | 'cable'
+  | 'wrench'
+  | 'shield'
+  | 'panel'
+  | 'plug'
+  | 'lamp'
+  | 'clipboard'
+  | 'ruler'
+  | 'siren';
+
+export type ServicePage = {
+  title: string;
+  desc: string;
+  h1: string;
+  subtitle: string;
+  keywords: string;
+  schema: string;
+  summary: string;
+  icon: ServiceIconKey;
+  aboutTitle: string;
+  aboutText: string;
+  features: string[];
+  faq: { pergunta: string; resposta: string }[];
+};
+
+export const seoPages: Record<string, ServicePage> = {
+  'instalacao-eletrica-baixa-tensao': {
+    title: 'Instalação Elétrica de Baixa Tensão',
+    desc: 'Instalação elétrica predial, comercial e residencial em baixa tensão: circuitos, tomadas, iluminação, quadros e aterramento conforme a NBR 5410.',
+    h1: 'Instalação elétrica de baixa tensão',
+    subtitle:
+      'Projeto e execução de instalações elétricas seguras, dimensionadas e documentadas — do quadro de distribuição ao último ponto.',
+    keywords:
+      'instalação elétrica baixa tensão, eletricista predial, instalação elétrica comercial, instalação elétrica residencial, NBR 5410',
     schema: 'Service',
-    aboutTitle: 'Infraestrutura de Vídeo de Classe Mundial',
-    aboutText: 'Nossa instalação de CFTV vai além de simples câmeras. Projetamos redes Gigabit dedicadas, armazenamento redundante e integração com softwares VMS líderes de mercado para garantir que cada pixel seja capturado com clareza.',
-    features: [
-      'Câmeras 4K com visão noturna avançada',
-      'Cabeamento estruturado em fibra óptica para grandes distâncias',
-      'Configuração de servidores de gravação redundantes',
-      'Acesso remoto seguro via VPN corporativa',
-      'Treinamento operacional para sua equipe de segurança'
-    ]
-  },
-  'manutencao-de-cftv': {
-    title: 'Manutenção de CFTV Corporativo | C5S Security',
-    desc: 'Manutenção preventiva e corretiva de CFTV para empresas. Garanta o uptime do seu sistema de segurança com nossos SLAs rigorosos e atendimento nacional.',
-    h1: 'Manutenção Especializada de CFTV',
-    subtitle: 'Não deixe seu sistema parar. Nossos técnicos garantem o funcionamento ininterrupto do seu videomonitoramento.',
-    keywords: 'manutenção de cftv, conserto de câmeras, manutenção preventiva cftv, manutenção corretiva cftv, empresa de segurança',
-    schema: 'Service',
-    aboutTitle: 'Garantia de Disponibilidade 24x7',
-    aboutText: 'Sistemas de vídeo em ambientes críticos não podem falhar. Nossa manutenção especializada foca na limpeza técnica, atualização de firmwares e testes de gravação periódicos para evitar pontos cegos na sua segurança.',
-    features: [
-      'Limpeza técnica de lentes e cúpulas de proteção',
-      'Verificação de integridade de HDs e storages',
-      'Ajuste de foco e ângulo de visão pós-instalação',
-      'Atualização de segurança de softwares e gravadores',
-      'Relatórios detalhados de saúde do sistema'
-    ]
-  },
-  'antenas-antifurto': {
-    title: 'Antenas Antifurto EAS para Varejo | C5S Security',
-    desc: 'Sistemas EAS, Antenas Antifurto AM e RF para lojas e supermercados. Reduza furtos em até 80% com tecnologia de ponta.',
-    h1: 'Antenas Antifurto para Prevenção de Perdas',
-    subtitle: 'Soluções discretas e eficientes para proteger suas mercadorias sem prejudicar a experiência do cliente.',
-    keywords: 'antena antifurto, sistema eas, alarme para roupas, prevenção de perdas no varejo, segurança varejo',
-    schema: 'Service',
-    heroImage: '/images/banner_farmacia_antenas.jpg',
-    aboutTitle: 'Prevenção de Perdas com Alta Tecnologia',
-    aboutText: 'As antenas antifurto C5S são projetadas para o varejo moderno. Com tecnologias AM (Acousto-Magnetic) e RF (Radio Frequency), oferecemos a maior taxa de detecção do mercado com design que se integra à arquitetura da sua loja.',
-    features: [
-      'Detecção de alta precisão com zero alarmes falsos',
-      'Design em acrílico premium com iluminação LED configurável',
-      'Contagem de fluxo de clientes integrada (opcional)',
-      'Sistemas AM para farmácias e perfumarias',
-      'Sistemas RF ideais para lojas de vestuário e calçados'
-    ]
-  },
-  'controle-de-acesso': {
-    title: 'Sistemas de Controle de Acesso Corporativo | C5S Security',
-    desc: 'Instalação de biometria, catracas e controle de acesso facial para empresas. Gerencie o fluxo de pessoas com máxima segurança.',
-    h1: 'Controle de Acesso Enterprise',
-    subtitle: 'Gestão inteligente de entradas e saídas. Proteja áreas restritas com tecnologia biométrica e facial de alta precisão.',
-    keywords: 'controle de acesso, biometria corporativa, catracas de acesso, reconhecimento facial para empresas',
-    schema: 'Service',
-    heroImage: '/images/catracas_marisa_1777418461276.png',
-    heroPosition: 'center 60%',
-    heroSize: '110%',
-    aboutTitle: 'Gestão Inteligente de Fluxo Humano',
-    aboutText: 'Controle quem entra e quem sai com precisão cirúrgica. Nossas soluções integram catracas de alta velocidade, reconhecimento facial com prova de vida e biometria digital para garantir que apenas pessoas autorizadas acessem seu patrimônio.',
-    features: [
-      'Reconhecimento facial com detecção de máscara e temperatura',
-      'Catracas e torniquetes de alto fluxo com design premium',
-      'Gestão de visitantes via QR Code e pré-cadastro',
-      'Relatórios de acesso em tempo real via dashboard web',
-      'Integração total com sistemas de RH e folha de pagamento'
-    ]
-  },
-  'alarmes-empresariais': {
-    title: 'Sistemas de Alarmes Empresariais | C5S Security',
-    desc: 'Alarmes de intrusão, sensores avançados e monitoramento 24h para proteger o patrimônio da sua empresa. Projetos corporativos sob medida.',
-    h1: 'Sistemas de Alarmes Corporativos',
-    subtitle: 'Detecção rápida e resposta imediata. Mantenha sua empresa protegida fora do horário comercial.',
-    keywords: 'alarmes empresariais, sistema de alarme corporativo, detecção de intrusão, segurança eletrônica',
-    schema: 'Service',
-    aboutTitle: 'Detecção de Intrusão de Alta Precisão',
-    aboutText: 'Nossos sistemas de alarme utilizam sensores de tripla tecnologia (infravermelho, micro-ondas e IA) para eliminar alarmes falsos enquanto garantem a detecção imediata de qualquer tentativa de invasão em perímetros corporativos.',
-    features: [
-      'Sensores infravermelhos com compensação de temperatura',
-      'Barreiras perimetrais invisíveis de longo alcance',
-      'Botões de pânico silenciosos para recepções e caixas',
-      'Sirenes de alta potência e sinalizadores visuais',
-      'Monitoramento 24h com pronta resposta tática'
-    ]
-  },
-  'manutencao-preventiva': {
-    title: 'Manutenção Preventiva de Segurança Eletrônica | C5S Security',
-    desc: 'Evite falhas no seu sistema de segurança. Contratos de manutenção preventiva para CFTV, alarmes e controle de acesso em todo o Brasil.',
-    h1: 'Manutenção Preventiva de Segurança Eletrônica',
-    subtitle: 'Previsibilidade e confiabilidade. Cuidamos do seu sistema antes que o problema aconteça.',
-    keywords: 'manutenção preventiva segurança eletrônica, contrato de manutenção cftv, manutenção de controle de acesso',
-    schema: 'Service',
-    aboutTitle: 'Proatividade que Salva Investimentos',
-    aboutText: 'Não espere um incidente acontecer para descobrir que uma câmera não estava gravando. Nosso contrato de manutenção preventiva garante visitas técnicas periódicas, check-lists rigorosos e substituição proativa de componentes desgastados.',
-    features: [
-      'Calendário de visitas técnicas preventivas mensais',
-      'Limpeza e calibração de todos os sensores e lentes',
-      'Testes de autonomia de baterias e no-breaks',
-      'Backup de configurações e histórico de logs',
-      'SLA de atendimento prioritário em caso de falhas'
-    ]
-  },
-  'suporte-emergencial': {
-    title: 'Suporte Emergencial em Segurança Eletrônica | C5S Security',
-    desc: 'Atendimento rápido e suporte técnico de emergência para sistemas de segurança corporativa. SLAs agressivos e técnicos especializados.',
-    h1: 'Suporte Emergencial 24/7',
-    subtitle: 'Problemas críticos exigem respostas rápidas. Nossa equipe atua com agilidade para restaurar a segurança da sua operação.',
-    keywords: 'suporte emergencial cftv, manutenção emergencial de segurança, empresa de segurança corporativa',
-    schema: 'Service',
-    aboutTitle: 'Resposta Imediata em Situações Críticas',
-    aboutText: 'Quando o seu sistema de segurança para, sua empresa fica vulnerável. Nosso suporte emergencial conta com equipes de prontidão e um centro de operações (NOC) que identifica falhas em tempo real, enviando técnicos com as peças necessárias para o reparo imediato.',
-    features: [
-      'Atendimento telefônico e remoto 24 horas por dia',
-      'Deslocamento técnico com SLA de até 4 horas (conforme contrato)',
-      'Equipes motorizadas para rápido acesso em centros urbanos',
-      'Estoque de backup para substituição imediata (RMA Express)',
-      'Diagnóstico avançado para solução definitiva do problema'
-    ]
-  },
-  'seguranca-para-lojas': {
-    title: 'Segurança Eletrônica para Lojas de Varejo | C5S Security',
-    desc: 'Projetos completos de segurança para lojas. CFTV inteligente, antenas antifurto e monitoramento focados em prevenção de perdas.',
-    h1: 'Segurança Inteligente para Lojas',
-    subtitle: 'Tecnologia focada em reduzir perdas e aumentar a lucratividade da sua loja.',
-    keywords: 'segurança para lojas, prevenção de perdas em lojas, cftv para loja, antena antifurto para loja',
-    schema: 'Service',
-    aboutTitle: 'Blindando sua Operação de Varejo',
-    aboutText: 'Entendemos os desafios do varejo: furtos externos, internos e erros operacionais. Nossas soluções para lojas combinam Antenas EAS de última geração com CFTV de alta resolução posicionado estrategicamente para cobrir cada corredor e PDV.',
-    features: [
-      'Monitoramento de frentes de caixa para evitar fraudes',
-      'Antenas antifurto AM/RF de alta sensibilidade',
-      'Câmeras panorâmicas de 360 graus para cobertura total',
-      'Integração com sistemas de alarme de intrusão',
-      'Análise de comportamento para identificação de suspeitos'
-    ]
-  },
-  'seguranca-para-shopping': {
-    title: 'Segurança Eletrônica para Shoppings | C5S Security',
-    desc: 'Soluções robustas de controle de acesso, CFTV com IA e monitoramento de grandes áreas para shopping centers e centros comerciais.',
-    h1: 'Segurança para Shopping Centers',
-    subtitle: 'Gestão de multidões, reconhecimento facial e controle de perímetro para complexos comerciais de grande porte.',
-    keywords: 'segurança para shopping, cftv para shopping, segurança eletrônica em shopping',
-    schema: 'Service',
-    aboutTitle: 'Gestão de Segurança em Grande Escala',
-    aboutText: 'Shoppings centers exigem uma infraestrutura complexa que equilibre segurança rigorosa com uma experiência de cliente agradável. Nossos projetos incluem monitoramento de estacionamentos, controle de docas e sistemas de vídeo analítico para gestão de grandes fluxos de pessoas.',
-    features: [
-      'Reconhecimento facial para identificação de foragidos ou suspeitos',
-      'Monitoramento LPR (leitura de placas) em estacionamentos',
-      'Botões de pânico sem fio para lojistas integrados ao NOC',
-      'Controle de acesso rigoroso para áreas técnicas e administrativas',
-      'Câmeras PTZ de longo alcance para monitoramento externo'
-    ]
-  },
-  'seguranca-para-redes-varejistas': {
-    title: 'Segurança para Redes Varejistas | C5S Security',
-    desc: 'Padronização nacional de CFTV, alarmes e controle de acesso para redes de supermercados, farmácias e grandes varejistas.',
-    h1: 'Segurança Padronizada para Redes Varejistas',
-    subtitle: 'Gestão centralizada e SLA unificado para todas as filiais da sua rede, em qualquer estado do Brasil.',
-    keywords: 'segurança para redes varejistas, segurança corporativa varejo, prevenção de perdas nacional',
-    schema: 'Service',
-    aboutTitle: 'Padronização Nacional e Gestão Centralizada',
-    aboutText: 'Para redes varejistas com centenas de unidades, a padronização é a chave. Oferecemos um único interlocutor, um único SLA e a mesma tecnologia em todas as suas lojas, permitindo que a matriz tenha visão completa da segurança de toda a rede via dashboards unificados.',
-    features: [
-      'Projetos executivos padronizados para rápida expansão',
-      'Gestão centralizada de múltiplos sites via VMS em nuvem',
-      'Relatórios gerenciais comparativos de perdas por unidade',
-      'SLA unificado em todo o território nacional',
-      'Logística reversa e manutenção programada centralizada'
-    ]
-  },
-  'instalacao-eletrica': {
-    title: 'Instalação Elétrica Predial e Residencial | ARC Soluções Integradas',
-    desc: 'Projetos e execução de instalação elétrica para empresas, residências e consultórios. Quadros de distribuição, aterramento e circuitos dedicados conforme as normas técnicas.',
-    h1: 'Instalação Elétrica',
-    subtitle: 'Infraestrutura elétrica segura e dimensionada para sustentar seus sistemas de segurança, automação e áudio.',
-    keywords: 'instalação elétrica, eletricista predial, instalação elétrica residencial, quadro de distribuição, aterramento',
-    schema: 'Service',
-    aboutTitle: 'Infraestrutura Elétrica Executada com Padrão Técnico',
-    aboutText: 'Toda solução de segurança, automação ou áudio depende de uma base elétrica bem executada. Nossa equipe realiza o levantamento de carga, o dimensionamento de circuitos e a organização do quadro de distribuição, garantindo estabilidade, segurança e conformidade com as normas técnicas vigentes.',
+    summary:
+      'Circuitos, tomadas, iluminação e quadros executados com dimensionamento correto e conformidade com a NBR 5410.',
+    icon: 'cable',
+    aboutTitle: 'Infraestrutura elétrica executada com critério técnico',
+    aboutText:
+      'Uma instalação elétrica confiável começa no levantamento de carga e no dimensionamento de condutores, disjuntores e quadros. A partir desse diagnóstico, executamos a instalação com identificação de circuitos, organização da passagem de cabos, conexões torqueadas e testes de funcionamento. Ao final, entregamos o esquema elétrico atualizado e orientamos a equipe sobre a operação segura dos circuitos.',
     features: [
       'Levantamento de carga e dimensionamento de circuitos',
-      'Montagem e organização de quadros de distribuição',
-      'Aterramento e proteção contra surtos (DPS)',
-      'Circuitos dedicados para CFTV, automação e áudio',
-      'Passagem de infraestrutura e identificação de cabos'
-    ]
+      'Instalação de tomadas, interruptores e pontos de iluminação',
+      'Passagem, identificação e organização de cabos',
+      'Montagem e adequação de quadros de distribuição',
+      'Testes de continuidade, isolamento e funcionamento',
+    ],
+    faq: [
+      {
+        pergunta: 'Atendem residências, comércios e empresas?',
+        resposta:
+          'Sim. Executamos instalações elétricas em residências, apartamentos, lojas, escritórios, clínicas, condomínios e unidades industriais, sempre dentro da faixa de baixa tensão (até 1 kV).',
+      },
+      {
+        pergunta: 'O orçamento inclui material ou só mão de obra?',
+        resposta:
+          'Trabalhamos das duas formas. Podemos fornecer o material completo com base no projeto ou executar apenas a mão de obra com o material indicado pelo cliente. O escopo fica detalhado na proposta.',
+      },
+      {
+        pergunta: 'A instalação é entregue documentada?',
+        resposta:
+          'Sim. Entregamos a identificação dos circuitos, o diagrama atualizado quando contratado e o registro dos testes realizados, facilitando futuras manutenções.',
+      },
+    ],
   },
-  'automacao-residencial-e-consultorios': {
-    title: 'Automação Residencial e para Consultórios | ARC Soluções Integradas',
-    desc: 'Automação de iluminação, climatização, cortinas e cenas para residências e consultórios, integrada à segurança e ao controle de acesso.',
-    h1: 'Automação Residencial e para Consultórios',
-    subtitle: 'Conforto, praticidade e eficiência energética com tudo integrado em um único controle.',
-    keywords: 'automação residencial, automação para consultório, casa inteligente, iluminação inteligente, controle de acesso',
+
+  'manutencao-eletrica': {
+    title: 'Manutenção Elétrica Preventiva e Corretiva',
+    desc: 'Manutenção elétrica preventiva e corretiva para empresas, condomínios e residências. Inspeção de quadros, termografia, reparo de circuitos e atendimento ágil.',
+    h1: 'Manutenção elétrica preventiva e corretiva',
+    subtitle:
+      'Rotinas de inspeção e reparo para evitar aquecimento de quadros, quedas de energia e falhas em circuitos críticos.',
+    keywords:
+      'manutenção elétrica, manutenção preventiva elétrica, manutenção corretiva, eletricista para empresas, termografia elétrica',
     schema: 'Service',
-    aboutTitle: 'Sua Rotina Automatizada de Ponta a Ponta',
-    aboutText: 'Projetamos a automação a partir do uso real de cada ambiente. Em residências e consultórios, criamos cenas que ajustam iluminação, climatização e cortinas com um toque — ou automaticamente, conforme horário e presença — sem abrir mão da segurança e da integração com o controle de acesso.',
+    summary:
+      'Inspeção, medição e reparo de quadros e circuitos para reduzir paradas e aumentar a vida útil da instalação.',
+    icon: 'wrench',
+    aboutTitle: 'Prevenir custa menos do que parar a operação',
+    aboutText:
+      'Aquecimento em conexões, disjuntores subdimensionados e contatos oxidados raramente aparecem sem aviso. Na manutenção preventiva, medimos corrente, verificamos torque das conexões, inspecionamos quadros e identificamos pontos de risco antes que se transformem em interrupção, princípio de incêndio ou dano a equipamentos. Na manutenção corretiva, diagnosticamos a falha e restabelecemos o circuito com registro do que foi feito.',
     features: [
-      'Cenas de iluminação por ambiente e por horário',
-      'Controle de climatização e cortinas automatizadas',
-      'Integração com CFTV, alarmes e controle de acesso',
-      'Comando por aplicativo, painel touch ou voz',
-      'Projeto sob medida para residências e consultórios'
-    ]
+      'Inspeção visual e medição de corrente nos circuitos',
+      'Verificação e reaperto de conexões nos quadros',
+      'Termografia para identificar pontos de aquecimento',
+      'Diagnóstico e reparo de curtos, quedas e disjuntores desarmando',
+      'Relatório técnico com as não conformidades encontradas',
+    ],
+    faq: [
+      {
+        pergunta: 'Com que frequência a manutenção preventiva deve ser feita?',
+        resposta:
+          'Depende do tipo de instalação e da carga. Para comércios e escritórios, o intervalo mais comum é semestral ou anual. Em ambientes com muita carga, calor ou poeira, recomendamos avaliações mais próximas. Definimos o calendário após a primeira inspeção.',
+      },
+      {
+        pergunta: 'Vocês atendem emergências?',
+        resposta:
+          'Sim, dentro da nossa região de atendimento e conforme disponibilidade da equipe. Para agilizar, envie pelo WhatsApp uma foto do quadro e a descrição do problema.',
+      },
+      {
+        pergunta: 'A manutenção pode ser feita fora do horário comercial?',
+        resposta:
+          'Sim. Para comércios e clínicas, programamos as intervenções fora do expediente para não interromper o atendimento.',
+      },
+    ],
   },
-  'sonorizacao-ambiente': {
-    title: 'Sonorização Ambiente para Lojas, Consultórios e Residências | ARC Soluções Integradas',
-    desc: 'Projetos de sonorização ambiente com áudio distribuído, controle por zonas e instalação discreta para lojas, consultórios e residências.',
-    h1: 'Sonorização Ambiente',
-    subtitle: 'Áudio distribuído de alta fidelidade que valoriza o ambiente e a experiência de quem está nele.',
-    keywords: 'sonorização ambiente, áudio ambiente, som para loja, sonorização de consultório, caixas de embutir',
+
+  'spda-para-raios': {
+    title: 'SPDA e Para-raios conforme NBR 5419',
+    desc: 'Projeto, instalação, medição e laudo de SPDA (para-raios) conforme NBR 5419. Proteção contra descargas atmosféricas para empresas, condomínios e residências.',
+    h1: 'SPDA — proteção contra descargas atmosféricas',
+    subtitle:
+      'Captação, descidas, aterramento e DPS integrados em um sistema projetado e medido conforme a NBR 5419.',
+    keywords:
+      'SPDA, para-raios, proteção contra descargas atmosféricas, NBR 5419, laudo SPDA, aterramento de para-raios, eletricista SPDA',
     schema: 'Service',
-    aboutTitle: 'Som Uniforme e Discreto em Todos os Ambientes',
-    aboutText: 'Um projeto de sonorização bem executado distribui o áudio de forma equilibrada, sem pontos altos ou falhas, com equipamentos e caixas discretas integradas ao acabamento do ambiente. Dimensionamos potência, quantidade e posição de cada caixa para o seu espaço, com controle de volume e seleção de fontes por zona.',
+    summary:
+      'Projeto, instalação, medição e laudo de SPDA conforme NBR 5419, com integração ao aterramento e aos DPS.',
+    icon: 'shield',
+    aboutTitle: 'Proteção completa, não apenas uma haste no telhado',
+    aboutText:
+      'Um SPDA eficiente é um sistema: captação, descidas, aterramento e proteção contra surtos trabalhando juntos. Avaliamos o tipo de estrutura, o nível de proteção necessário e as entradas de energia e dados para dimensionar o conjunto. Depois da instalação, medimos a resistência de aterramento e entregamos o laudo com os resultados, permitindo acompanhar a eficiência do sistema ao longo do tempo.',
     features: [
-      'Projeto acústico com definição de potência e posicionamento',
-      'Caixas de embutir ou sobrepor conforme o acabamento',
-      'Controle por zonas independentes',
-      'Integração com automação e fontes de streaming',
-      'Instalação discreta em lojas, consultórios e residências'
-    ]
-  }
+      'Avaliação de risco e definição do nível de proteção',
+      'Captação por Franklin, malha ou condutores naturais',
+      'Descidas dimensionadas e separadas das instalações',
+      'Aterramento dedicado com medição de resistência',
+      'DPS para energia e dados e laudo técnico do SPDA',
+    ],
+    faq: [
+      {
+        pergunta: 'O laudo de SPDA é obrigatório?',
+        resposta:
+          'A NBR 5419 estabelece inspeções periódicas do sistema. Além disso, seguradoras, condomínios e órgãos de fiscalização costumam exigir o laudo. A periodicidade depende do nível de proteção e do histórico de descargas na região.',
+      },
+      {
+        pergunta: 'Prédio com para-raios antigo precisa de adequação?',
+        resposta:
+          'Muitas instalações foram executadas com normas anteriores. Na vistoria verificamos captação, continuidade das descidas, aterramento e DPS. A partir disso indicamos o que pode ser reaproveitado e o que precisa ser corrigido.',
+      },
+      {
+        pergunta: 'Vocês instalam SPDA em residência?',
+        resposta:
+          'Sim. Casas, sobrados e condomínios fechados também podem receber SPDA, principalmente quando há grande incidência de descargas, estruturas altas ou equipamentos sensíveis.',
+      },
+    ],
+  },
+
+  'quadros-e-qgbt': {
+    title: 'Quadros de Distribuição e QGBT',
+    desc: 'Montagem, adequação e organização de quadros de distribuição e QGBT. Identificação de circuitos, dimensionamento de disjuntores e DR conforme a NBR 5410.',
+    h1: 'Quadros de distribuição e QGBT',
+    subtitle:
+      'Organização, identificação e proteção dos circuitos em quadros executados para facilitar a operação e a manutenção.',
+    keywords:
+      'quadro de distribuição, QGBT, montagem de quadro elétrico, disjuntor DR, adequação de quadro elétrico, NBR 5410',
+    schema: 'Service',
+    summary:
+      'Montagem e adequação de quadros com identificação de circuitos, DR, DPS e espaço para manutenção.',
+    icon: 'panel',
+    aboutTitle: 'Um quadro organizado reduz risco e tempo de manutenção',
+    aboutText:
+      'O quadro de distribuição é o ponto onde a instalação mostra se foi bem executada. Organizamos barramentos, dimensionamos disjuntores e DR para cada circuito, instalamos DPS e identificamos cada saída. Em quadros existentes, avaliamos aquecimento, emendas, falta de proteção e circuitos sobrecarregados, propondo a adequação necessária sem improvisos.',
+    features: [
+      'Montagem de quadros de distribuição e QGBT',
+      'Adequação de quadros antigos e organização de circuitos',
+      'Instalação de disjuntores, DR e DPS',
+      'Identificação de circuitos e atualização do diagrama',
+      'Verificação de torque, aquecimento e capacidade de carga',
+    ],
+    faq: [
+      {
+        pergunta: 'Meu quadro está sem espaço. É preciso trocar?',
+        resposta:
+          'Nem sempre. Em alguns casos é possível reorganizar circuitos e liberar espaço. Quando a capacidade ou o barramento não atendem, indicamos a substituição com dimensionamento correto para a carga atual e futura.',
+      },
+      {
+        pergunta: 'O DR é obrigatório?',
+        resposta:
+          'A NBR 5410 exige proteção diferencial residual em determinados circuitos, especialmente em áreas úmidas e tomadas de uso geral. Avaliamos a instalação e indicamos os pontos que precisam de DR.',
+      },
+      {
+        pergunta: 'Vocês montam quadro sob medida?',
+        resposta:
+          'Sim. Montamos quadros conforme o projeto e a necessidade da instalação, com identificação, proteção e espaço reservado para manutenção.',
+      },
+    ],
+  },
+
+  'aterramento-e-dps': {
+    title: 'Aterramento e Proteção contra Surtos (DPS)',
+    desc: 'Aterramento elétrico e instalação de DPS para proteger pessoas e equipamentos contra surtos e descargas. Medição de resistência e adequação conforme normas.',
+    h1: 'Aterramento e proteção contra surtos',
+    subtitle:
+      'Caminho seguro para a corrente de falta e barreira contra surtos que danificam equipamentos sensíveis.',
+    keywords:
+      'aterramento elétrico, DPS, protetor contra surtos, medição de resistência de aterramento, aterramento de quadro, NBR 5410',
+    schema: 'Service',
+    summary:
+      'Aterramento funcional e DPS instalados e medidos para proteger pessoas, quadros e equipamentos eletrônicos.',
+    icon: 'plug',
+    aboutTitle: 'Aterramento correto protege pessoas e equipamentos',
+    aboutText:
+      'Aterramento não é apenas uma haste cravada no solo. É preciso medir a resistência, verificar a continuidade do condutor de proteção e garantir que o sistema suporte a corrente de falta. Somado a isso, os DPS protegem quadros e equipamentos contra surtos de origem atmosférica ou de manobra. Executamos a adequação, medimos o resultado e documentamos os valores encontrados.',
+    features: [
+      'Medição de resistência de aterramento',
+      'Instalação e adequação de malha e hastes',
+      'Condutor de proteção e equipotencialização',
+      'DPS em quadros de distribuição e entradas de dados',
+      'Relatório com medições e recomendações',
+    ],
+    faq: [
+      {
+        pergunta: 'Como saber se o aterramento está adequado?',
+        resposta:
+          'Somente com medição. A inspeção visual não confirma a resistência nem a continuidade. Realizamos a medição em campo e comparamos o resultado com os parâmetros aplicáveis ao tipo de instalação.',
+      },
+      {
+        pergunta: 'DPS substitui o para-raios?',
+        resposta:
+          'Não. O SPDA protege a estrutura contra a descarga direta; o DPS protege os circuitos e equipamentos contra os surtos que entram pela rede. Os dois sistemas são complementares.',
+      },
+      {
+        pergunta: 'Equipamentos queimando com frequência têm relação com aterramento?',
+        resposta:
+          'Pode ter relação com aterramento, com surtos na rede ou com a qualidade da energia. A investigação começa pela medição do aterramento e pela verificação da proteção existente.',
+      },
+    ],
+  },
+
+  'iluminacao-e-eficiencia': {
+    title: 'Iluminação e Eficiência Energética',
+    desc: 'Projetos e instalação de iluminação LED para empresas, condomínios e residências, com redução de consumo, setorização e sensores de presença.',
+    h1: 'Iluminação e eficiência energética',
+    subtitle:
+      'Iluminação LED bem dimensionada, com setorização e controle, para reduzir consumo e melhorar o ambiente.',
+    keywords:
+      'iluminação LED, eficiência energética, projeto de iluminação, iluminação comercial, sensor de presença, redução de consumo elétrico',
+    schema: 'Service',
+    summary:
+      'Iluminação LED, setorização e sensores para reduzir o consumo sem perder conforto e segurança.',
+    icon: 'lamp',
+    aboutTitle: 'Menos consumo com a mesma qualidade de luz',
+    aboutText:
+      'Trocar lâmpadas por LED é só o começo. Analisamos o uso de cada ambiente, a distribuição dos pontos e a possibilidade de setorizar circuitos para que a luz seja usada apenas onde e quando é necessária. Em estacionamentos, corredores e áreas comuns, sensores e temporizadores reduzem o desperdício. O resultado aparece na conta de energia e na durabilidade dos componentes.',
+    features: [
+      'Levantamento dos pontos e análise de consumo',
+      'Projeto de iluminação LED por ambiente',
+      'Setorização de circuitos e comandos independentes',
+      'Sensores de presença e fotocélulas',
+      'Adequação de quadros e drivers de alimentação',
+    ],
+    faq: [
+      {
+        pergunta: 'A troca para LED reduz quanto na conta?',
+        resposta:
+          'O percentual varia conforme a instalação, as horas de uso e o tipo de lâmpada existente. Calculamos a estimativa a partir do levantamento de potência e do regime de funcionamento.',
+      },
+      {
+        pergunta: 'Vale a pena setorizar a iluminação?',
+        resposta:
+          'Em áreas grandes, sim. Permitir acender apenas o setor em uso evita iluminar ambientes vazios e ajuda a controlar o consumo.',
+      },
+      {
+        pergunta: 'Instalam iluminação em fachadas e áreas externas?',
+        resposta:
+          'Sim, com atenção à proteção contra intempéries, à vedação dos pontos e ao dimensionamento dos circuitos.',
+      },
+    ],
+  },
+
+  'laudos-e-inspecoes': {
+    title: 'Laudos e Inspeções Elétricas',
+    desc: 'Laudos e inspeções elétricas, termografia e verificação de conformidade com NBR 5410, NBR 5419 e NR-10 para empresas e condomínios.',
+    h1: 'Laudos e inspeções elétricas',
+    subtitle:
+      'Diagnóstico documentado da instalação: não conformidades, riscos e prioridades de correção.',
+    keywords:
+      'laudo elétrico, inspeção elétrica, termografia elétrica, laudo SPDA, NR-10, conformidade NBR 5410, laudo para condomínio',
+    schema: 'Service',
+    summary:
+      'Inspeção com registro fotográfico, medições e relatório de conformidade para orientar correções e auditorias.',
+    icon: 'clipboard',
+    aboutTitle: 'O que não é medido não pode ser gerenciado',
+    aboutText:
+      'O laudo elétrico transforma a inspeção em informação útil para decidir onde investir. Verificamos quadros, proteções, aterramento, condutores e pontos críticos, com registro fotográfico e medições. O relatório aponta as não conformidades, classifica a urgência e sugere as correções. É um documento de apoio para manutenção, seguradoras, condomínios e auditorias.',
+    features: [
+      'Inspeção de quadros, proteções e circuitos',
+      'Termografia de pontos de aquecimento',
+      'Verificação de aterramento e DPS',
+      'Registro fotográfico e medições em campo',
+      'Relatório com não conformidades e prioridades',
+    ],
+    faq: [
+      {
+        pergunta: 'O laudo tem validade legal?',
+        resposta:
+          'É um documento técnico que registra a condição da instalação na data da inspeção. A validade e as exigências específicas variam conforme o uso do imóvel e o órgão que solicita. Podemos emitir o relatório com a identificação do responsável técnico quando contratado.',
+      },
+      {
+        pergunta: 'A termografia encontra problemas escondidos?',
+        resposta:
+          'A termografia mostra diferenças de temperatura que indicam conexões frouxas, sobrecarga ou componentes em degradação, muitas vezes antes de uma falha visível.',
+      },
+      {
+        pergunta: 'Condomínio precisa de inspeção periódica?',
+        resposta:
+          'É recomendável. Instalações de uso coletivo têm mais pontos críticos e maior circulação de pessoas. A inspeção periódica ajuda a planejar a manutenção e a cumprir exigências de segurança.',
+      },
+    ],
+  },
+
+  'projetos-eletricos': {
+    title: 'Projetos Elétricos e Adequação de Carga',
+    desc: 'Projetos elétricos de baixa tensão, memorial descritivo, diagrama unifilar e adequação de carga para reformas, ampliações e novas instalações.',
+    h1: 'Projetos elétricos e adequação de carga',
+    subtitle:
+      'Dimensionamento e documentação para executar a obra com previsibilidade, segurança e capacidade para crescer.',
+    keywords:
+      'projeto elétrico, projeto de instalação elétrica, adequação de carga, diagrama unifilar, memorial descritivo, reforma elétrica',
+    schema: 'Service',
+    summary:
+      'Projeto e memorial para reformas e ampliações, com dimensionamento de circuitos, quadros e demanda.',
+    icon: 'ruler',
+    aboutTitle: 'Planejar antes de executar evita retrabalho',
+    aboutText:
+      'Reformas e ampliações costumam esbarrar em quadros sem reserva, circuitos subdimensionados e falta de previsão para novos equipamentos. O projeto elétrico organiza a demanda, define pontos, circuitos, condutores e proteções, e permite comparar propostas com o mesmo escopo. Também documenta a instalação para futuras manutenções e ampliações.',
+    features: [
+      'Levantamento de demanda e carga instalada',
+      'Definição de pontos, circuitos e proteções',
+      'Memorial descritivo e diagrama unifilar',
+      'Previsão de reserva para ampliações',
+      'Compatibilização com obra, arquitetura e climatização',
+    ],
+    faq: [
+      {
+        pergunta: 'Preciso de projeto para uma reforma pequena?',
+        resposta:
+          'Nem toda reforma exige projeto completo, mas o dimensionamento dos circuitos e a previsão de carga são importantes. Avaliamos o escopo e indicamos o nível de documentação necessário.',
+      },
+      {
+        pergunta: 'O projeto inclui a execução?',
+        resposta:
+          'Pode incluir. Trabalhamos com projeto e execução no mesmo contrato ou apenas com o projeto, quando o cliente já tem equipe de obra.',
+      },
+      {
+        pergunta: 'O projeto contempla energia solar ou carregador de carro?',
+        resposta:
+          'Sim, a reserva de carga e a infraestrutura para geração, carregadores e novos equipamentos podem ser previstas no projeto elétrico.',
+      },
+    ],
+  },
+
+  'emergencia-e-plantao': {
+    title: 'Emergência Elétrica e Plantão',
+    desc: 'Atendimento de emergência elétrica para quedas de energia, curtos, disjuntores desarmando e cheiro de queimado. Diagnóstico e reparo em baixa tensão.',
+    h1: 'Emergência elétrica e plantão',
+    subtitle:
+      'Quando o quadro desarma, falta energia ou aparece cheiro de queimado, a prioridade é diagnosticar e isolar o risco.',
+    keywords:
+      'emergência elétrica, eletricista emergência, disjuntor desarmando, queda de energia, curto-circuito, plantão elétrico',
+    schema: 'Service',
+    summary:
+      'Diagnóstico e reparo de falhas urgentes: quedas, curtos, aquecimento e disjuntores desarmando.',
+    icon: 'siren',
+    aboutTitle: 'Resposta rápida com segurança em primeiro lugar',
+    aboutText:
+      'Emergências elétricas exigem sequência: identificar o risco, desligar o circuito afetado e só então investigar a causa. Nossa equipe atende chamados de curto-circuito, aquecimento de quadros, quedas parciais, disjuntores que não permanecem ligados e cheiro de queimado. O reparo é feito com registro da ocorrência e recomendação para que o problema não volte.',
+    features: [
+      'Atendimento de curtos e quedas parciais de energia',
+      'Diagnóstico de disjuntores desarmando',
+      'Verificação de aquecimento e cheiro de queimado',
+      'Isolamento do circuito e reparo emergencial',
+      'Recomendação técnica para correção definitiva',
+    ],
+    faq: [
+      {
+        pergunta: 'O que fazer enquanto o eletricista não chega?',
+        resposta:
+          'Se houver cheiro de queimado, fumaça ou aquecimento, desligue o disjuntor geral e não rearme antes da avaliação. Evite tocar em partes metálicas e não use água. Em caso de incêndio, acione os bombeiros.',
+      },
+      {
+        pergunta: 'O atendimento é 24 horas?',
+        resposta:
+          'O plantão funciona conforme disponibilidade da equipe e da região. O horário comercial é de segunda a sexta; para urgências, envie mensagem no WhatsApp com foto e descrição.',
+      },
+      {
+        pergunta: 'Vocês atendem alta tensão?',
+        resposta:
+          'Não. Atuamos exclusivamente em baixa tensão, até 1 kV. Demandas de média ou alta tensão devem ser tratadas com concessionária ou empresa especializada nessa faixa.',
+      },
+    ],
+  },
 };
+
+export type ServiceEntry = ServicePage & { slug: string };
+
+export const serviceList: ServiceEntry[] = Object.entries(seoPages).map(([slug, page]) => ({
+  slug,
+  ...page,
+}));
+
+export function getService(slug: string) {
+  return seoPages[slug];
+}

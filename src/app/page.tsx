@@ -1,304 +1,476 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Video, Radio, Lock, Wrench, Map, Clock, Cpu, CheckCircle2, Zap, House, Speaker } from 'lucide-react';
+import {
+  ArrowRight,
+  BadgeCheck,
+  Check,
+  ClipboardCheck,
+  Clock,
+  Factory,
+  House,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Stethoscope,
+  Store,
+  Zap,
+} from 'lucide-react';
 import WhatsAppIcon from '@/components/WhatsAppIcon';
+import PanelVisual from '@/components/PanelVisual';
+import ServiceIcon from '@/components/ServiceIcon';
+import { serviceList } from '@/data/seo-pages';
+import { areaServed, compliance, site, whatsappLink, quoteMessage } from '@/data/site';
+
+const segmentos = [
+  {
+    icon: House,
+    title: 'Residências e condomínios',
+    text: 'Adequação de quadros, circuitos dedicados, iluminação de áreas comuns e manutenção preventiva.',
+  },
+  {
+    icon: Store,
+    title: 'Comércio e varejo',
+    text: 'Instalação de lojas, reformas, circuitos para climatização e manutenção fora do horário comercial.',
+  },
+  {
+    icon: Stethoscope,
+    title: 'Clínicas e escritórios',
+    text: 'Circuitos estáveis para equipamentos sensíveis, organização de quadros e proteção contra surtos.',
+  },
+  {
+    icon: Factory,
+    title: 'Indústria leve e logística',
+    text: 'Infraestrutura de baixa tensão para galpões, docas, iluminação e painéis de distribuição.',
+  },
+];
+
+const etapas = [
+  { title: 'Vistoria técnica', text: 'Levantamento no local, análise da carga e identificação de riscos.' },
+  { title: 'Escopo e proposta', text: 'Serviços, materiais e prazos detalhados, sem surpresas.' },
+  { title: 'Execução', text: 'Equipe técnica com identificação de circuitos e cuidado com a operação.' },
+  { title: 'Testes e entrega', text: 'Medições, testes de funcionamento e registro do que foi executado.' },
+  { title: 'Manutenção', text: 'Acompanhamento e plano preventivo para manter tudo seguro.' },
+];
+
+const faq = [
+  {
+    pergunta: 'A ARC trabalha com alta tensão?',
+    resposta:
+      'Não. Atuamos exclusivamente em baixa tensão, até 1 kV, incluindo instalações prediais, comerciais, residenciais e condominiais. Serviços em média ou alta tensão devem ser executados por empresa especializada nessa faixa ou pela concessionária.',
+  },
+  {
+    pergunta: 'Vocês emitem laudo de SPDA?',
+    resposta:
+      'Sim. Executamos projeto, instalação, medição de aterramento e laudo do SPDA conforme a NBR 5419, com registro dos resultados encontrados.',
+  },
+  {
+    pergunta: 'Qual a diferença entre SPDA e DPS?',
+    resposta:
+      'O SPDA protege a estrutura contra a descarga atmosférica direta. O DPS protege os circuitos e equipamentos contra os surtos que chegam pela rede elétrica ou de dados. Os dois trabalham juntos.',
+  },
+  {
+    pergunta: 'Atendem residência ou só empresas?',
+    resposta:
+      'Atendemos os dois. A estrutura é a mesma: diagnóstico, proposta com escopo claro, execução e registro dos testes. O porte do serviço é que muda.',
+  },
+  {
+    pergunta: 'Como funciona o orçamento?',
+    resposta:
+      'Você envia a necessidade pelo formulário ou WhatsApp. Quando o serviço exige, agendamos uma vistoria para medir e confirmar o escopo antes de fechar a proposta.',
+  },
+];
 
 export default function Home() {
   return (
     <>
-      {/* Hero Banner - Premium com Imagem */}
-      <section style={{ 
-        position: 'relative', 
-        padding: '7rem 0 10rem 0', 
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        backgroundImage: 'url("/images/banner_instalacao_cameras.jpg")',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundAttachment: 'fixed',
-        overflow: 'hidden'
-      }}>
-        {/* Dark overlay for text readability */}
-        <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(to right, rgba(10, 25, 47, 0.95) 0%, rgba(10, 25, 47, 0.7) 100%)', zIndex: 0 }}></div>
-        
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ maxWidth: '800px' }} className="animate-fade-in">
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', borderRadius: '30px', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', marginBottom: '2rem', backdropFilter: 'blur(10px)' }}>
-              <ShieldCheck size={18} color="var(--c-neon-blue)" />
-              <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-white)', letterSpacing: '0.5px' }}>Padrão Enterprise em Instalação de CFTV & Segurança</span>
+      {/* Hero */}
+      <section className="hero">
+        <div className="container">
+          <div className="hero-inner">
+            <div className="reveal">
+              <span className="hero-badge">
+                <ShieldCheck size={16} />
+                Baixa tensão · NBR 5410 · NBR 5419
+              </span>
+
+              <h1>
+                Elétrica segura para sua empresa,{' '}
+                <span className="highlight">da instalação ao SPDA.</span>
+              </h1>
+
+              <p className="hero-lead">
+                Instalações elétricas, manutenção preventiva e corretiva e proteção contra descargas
+                atmosféricas. Projeto, execução, testes e documentação — sempre em baixa tensão.
+              </p>
+
+              <div className="btn-row">
+                <Link href="/orcamento" className="btn btn-accent btn-lg">
+                  Solicitar orçamento <ArrowRight size={18} />
+                </Link>
+                <a
+                  href={whatsappLink(quoteMessage())}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-ghost-light btn-lg"
+                >
+                  <WhatsAppIcon size={19} color="#ffffff" />
+                  WhatsApp
+                </a>
+              </div>
+
+              <div className="hero-chips">
+                <span className="hero-chip"><Check size={13} /> Instalação predial</span>
+                <span className="hero-chip"><Check size={13} /> Manutenção</span>
+                <span className="hero-chip"><Check size={13} /> SPDA e para-raios</span>
+                <span className="hero-chip"><Check size={13} /> Aterramento e DPS</span>
+              </div>
             </div>
-            
-            <h1 style={{ marginBottom: '1.5rem', color: 'var(--c-white)', lineHeight: '1.1' }}>
-              Instalação de Câmeras & <span style={{ color: 'var(--c-neon-blue)' }}>Segurança Eletrônica</span>
-            </h1>
-            
-            <p style={{ fontSize: '1.25rem', color: 'rgba(255,255,255,0.8)', marginBottom: '3rem', maxWidth: '650px', lineHeight: '1.8' }}>
-              CFTV inteligente, controle de acesso e infraestrutura técnica de ponta com cobertura nacional e padrão corporativo da ARC Soluções Integradas.
-            </p>
-            
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-              <Link href="/orcamento" className="btn btn-primary" style={{ fontSize: '1.125rem', padding: '1rem 2.5rem' }}>
-                Falar com Engenharia
-                <ArrowRight size={20} />
-              </Link>
-              <Link href="https://wa.me/5511973098174" target="_blank" rel="noreferrer" className="btn btn-white" style={{ fontSize: '1.125rem', padding: '1rem 2.5rem' }}>
-                <WhatsAppIcon size={22} />
-                WhatsApp
-              </Link>
+
+            <PanelVisual />
+          </div>
+
+          <div className="stats-bar">
+            <div className="stat">
+              <strong>+15 anos</strong>
+              <span>de experiência</span>
+            </div>
+            <div className="stat">
+              <strong>2 bases</strong>
+              <span>Guarulhos e São José</span>
+            </div>
+            <div className="stat">
+              <strong>100%</strong>
+              <span>baixa tensão</span>
+            </div>
+            <div className="stat">
+              <strong>NBR 5410/5419</strong>
+              <span>normas técnicas</span>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Floating Numbers Section */}
-        <div style={{ position: 'absolute', bottom: '0', left: '0', width: '100%', background: 'rgba(5, 5, 5, 0.4)', borderTop: '1px solid rgba(255,255,255,0.1)', backdropFilter: 'blur(10px)' }}>
-          <div className="container">
-            <div className="stats-grid">
-              <div>
-                <h3 style={{ fontSize: '2rem', color: 'var(--c-white)', marginBottom: '0.25rem' }}>+15 <span style={{ fontSize: '1rem', color: 'var(--c-neon-blue)', fontWeight: 600 }}>anos</span></h3>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '1px' }}>De Experiência</p>
+      {/* Faixa de conformidade */}
+      <section className="section section--tight section--white" style={{ borderBottom: '1px solid var(--border)' }}>
+        <div className="container">
+          <div className="compliance">
+            {compliance.map((item) => (
+              <div className="compliance-item" key={item.title}>
+                <BadgeCheck size={20} />
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>{item.text}</span>
+                </div>
               </div>
-              <div>
-                <h3 style={{ fontSize: '2rem', color: 'var(--c-white)', marginBottom: '0.25rem' }}>99.9<span style={{ fontSize: '1rem', color: 'var(--c-neon-blue)', fontWeight: 600 }}>%</span></h3>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '1px' }}>SLA Cumprido</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Serviços */}
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">O que fazemos</span>
+            <h2>Serviços elétricos do projeto à manutenção</h2>
+            <p>
+              Um único parceiro para instalar, corrigir e manter a infraestrutura elétrica — com escopo
+              claro, equipe técnica e registro de cada etapa.
+            </p>
+          </div>
+
+          <div className="grid grid-3">
+            {serviceList.map((service) => (
+              <article className="card" key={service.slug}>
+                <span className="icon-box">
+                  <ServiceIcon name={service.icon} />
+                </span>
+                <h3>{service.h1.split('—')[0].trim()}</h3>
+                <p>{service.summary}</p>
+                <Link href={`/servicos/${service.slug}`} className="card-link">
+                  Ver detalhes <ArrowRight size={15} />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SPDA */}
+      <section className="section section--ink">
+        <div className="container">
+          <div className="split">
+            <div>
+              <span className="eyebrow">SPDA · NBR 5419</span>
+              <h2>Proteção contra raios tratada como sistema</h2>
+              <p style={{ margin: '1.2rem 0 1.8rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8 }}>
+                Um para-raios isolado não protege a instalação inteira. Trabalhamos com captação,
+                descidas, aterramento e DPS dimensionados em conjunto, além da medição de resistência e
+                do laudo técnico que comprova o resultado.
+              </p>
+
+              <ul className="feature-list" style={{ marginBottom: '2rem' }}>
+                <li><Check size={17} /> Avaliação de risco e nível de proteção</li>
+                <li><Check size={17} /> Captação, descidas e aterramento dedicado</li>
+                <li><Check size={17} /> DPS para quadros de energia e dados</li>
+                <li><Check size={17} /> Medição de resistência e laudo do SPDA</li>
+              </ul>
+
+              <div className="btn-row">
+                <Link href="/servicos/spda-para-raios" className="btn btn-accent">
+                  Conhecer o serviço de SPDA <ArrowRight size={17} />
+                </Link>
+                <Link href="/orcamento" className="btn btn-ghost-light">
+                  Pedir avaliação
+                </Link>
               </div>
-              <div>
-                <h3 style={{ fontSize: '2rem', color: 'var(--c-white)', marginBottom: '0.25rem' }}>100<span style={{ fontSize: '1rem', color: 'var(--c-neon-blue)', fontWeight: 600 }}>%</span></h3>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '1px' }}>Cobertura Nacional</p>
-              </div>
-              <div>
-                <h3 style={{ fontSize: '2rem', color: 'var(--c-white)', marginBottom: '0.25rem' }}>+500</h3>
-                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.875rem', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '1px' }}>Clientes Enterprise</p>
+            </div>
+
+            <div className="spda-visual">
+              <div className="spda-diagram" aria-hidden="true">
+                <div className="spda-node">
+                  <Zap size={22} />
+                  <div>
+                    <strong>Captação</strong>
+                    <span>Franklin, malha ou condutores naturais</span>
+                  </div>
+                </div>
+                <div className="spda-connector" />
+                <div className="spda-node">
+                  <ArrowRight size={22} />
+                  <div>
+                    <strong>Descidas</strong>
+                    <span>Dimensionadas e separadas da instalação</span>
+                  </div>
+                </div>
+                <div className="spda-connector" />
+                <div className="spda-node">
+                  <MapPin size={22} />
+                  <div>
+                    <strong>Aterramento</strong>
+                    <span>Malha e hastes com resistência medida</span>
+                  </div>
+                </div>
+                <div className="spda-connector" />
+                <div className="spda-node">
+                  <ShieldCheck size={22} />
+                  <div>
+                    <strong>DPS e laudo</strong>
+                    <span>Proteção de surtos e documentação técnica</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Seção de Marcas e Fabricantes Parceiros */}
-      <section style={{ padding: '4rem 0', background: 'var(--c-bg-light)', borderBottom: '1px solid var(--c-border-light)' }}>
+      {/* Segmentos */}
+      <section className="section section--white">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-              <span style={{ width: '25px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-              <span style={{ color: 'var(--c-blue-primary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1.5px', fontSize: '0.8rem' }}>
-                Ecossistema de Tecnologia
-              </span>
-              <span style={{ width: '25px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-            </div>
-            <h2 style={{ fontSize: '2.25rem', marginBottom: '0.75rem', color: 'var(--c-dark-blue)' }}>
-              Marcas e Fabricantes Homologados
-            </h2>
-            <p style={{ color: 'var(--c-metallic)', fontSize: '1rem', maxWidth: '650px', margin: '0 auto' }}>
-              Trabalhamos exclusivamente com fabricantes líderes de mercado para garantir equipamentos de alta durabilidade e confiabilidade técnica.
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">Atendimento</span>
+            <h2>Para quem trabalhamos</h2>
+            <p>
+              Cada ambiente tem uma exigência elétrica diferente. O diagnóstico muda o projeto — não o
+              contrário.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
-            {[
-              { 
-                name: 'Intelbras', 
-                badge: 'CFTV & Redes', 
-                desc: 'Câmeras IP, NVRs, Switches POE e Controle de Acesso',
-                color: '#00A859'
-              },
-              { 
-                name: 'Hikvision', 
-                badge: 'Segurança & IA', 
-                desc: 'Câmeras térmicas, analíticos inteligentes e reconhecimento facial',
-                color: '#D42128'
-              },
-              { 
-                name: 'Steck', 
-                badge: 'Infraestrutura Elétrica', 
-                desc: 'Quadros, plugues, tomadas industriais e proteção elétrica',
-                color: '#E30613'
-              },
-            ].map((brand, i) => (
-              <div 
-                key={i} 
-                style={{ 
-                  background: 'var(--c-white)', 
-                  borderRadius: '12px', 
-                  padding: '1.75rem', 
-                  border: '1px solid var(--c-border-light)',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
-                  transition: 'all 0.3s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between'
+          <div className="grid grid-4">
+            {segmentos.map((segmento) => {
+              const Icon = segmento.icon;
+              return (
+                <article className="card" key={segmento.title}>
+                  <span className="icon-box icon-box--accent">
+                    <Icon size={25} strokeWidth={1.8} />
+                  </span>
+                  <h3 style={{ fontSize: '1.1rem' }}>{segmento.title}</h3>
+                  <p>{segmento.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Processo */}
+      <section className="section section--soft">
+        <div className="container">
+          <div className="section-head section-head--left">
+            <span className="eyebrow">Como trabalhamos</span>
+            <h2>Da vistoria ao pós-serviço</h2>
+            <p>
+              Processo simples de acompanhar: você sabe o que será feito, quando e com qual resultado.
+            </p>
+          </div>
+
+          <div className="steps">
+            {etapas.map((etapa, index) => (
+              <div className="step" key={etapa.title}>
+                <span className="step-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{etapa.title}</h3>
+                <p>{etapa.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Diferenciais */}
+      <section className="section section--white">
+        <div className="container">
+          <div className="split">
+            <div className="premium-image" style={{ position: 'relative' }}>
+              <div
+                style={{
+                  borderRadius: 'var(--radius-lg)',
+                  padding: '2.5rem',
+                  background: 'linear-gradient(150deg, #edf4ff 0%, #ffffff 60%)',
+                  border: '1px solid var(--border)',
+                  boxShadow: 'var(--shadow)',
                 }}
               >
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                    <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--c-dark-blue)', letterSpacing: '-0.5px' }}>
-                      {brand.name}
-                    </h3>
-                    <span style={{ 
-                      fontSize: '0.7rem', 
-                      fontWeight: 700, 
-                      textTransform: 'uppercase', 
-                      padding: '0.25rem 0.6rem', 
-                      borderRadius: '20px', 
-                      background: 'rgba(0, 86, 210, 0.08)', 
-                      color: 'var(--c-blue-primary)',
-                      letterSpacing: '0.5px'
-                    }}>
-                      {brand.badge}
-                    </span>
-                  </div>
-                  <p style={{ color: 'var(--c-metallic)', fontSize: '0.875rem', lineHeight: '1.5', margin: 0 }}>
-                    {brand.desc}
-                  </p>
-                </div>
-                <div style={{ marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #f0f2f5', display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--c-blue-primary)', fontSize: '0.8rem', fontWeight: 600 }}>
-                  <CheckCircle2 size={16} /> Equipamentos Homologados
+                <span className="icon-box icon-box--ink">
+                  <ClipboardCheck size={26} />
+                </span>
+                <h3 style={{ marginBottom: '0.6rem' }}>Escopo e limites claros</h3>
+                <p style={{ color: 'var(--muted)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
+                  Antes de começar, você recebe o que está incluído, o que depende de terceiros e o que
+                  está fora do escopo.
+                </p>
+
+                <ul className="feature-list">
+                  <li><Check size={17} /> Instalação e manutenção em baixa tensão</li>
+                  <li><Check size={17} /> SPDA, aterramento e DPS</li>
+                  <li><Check size={17} /> Laudos e inspeções elétricas</li>
+                  <li><Check size={17} /> Atendimento em Guarulhos, São José e região</li>
+                </ul>
+
+                <div className="callout" style={{ marginTop: '1.6rem' }}>
+                  <ShieldCheck size={18} />
+                  <span>
+                    <strong>Não atuamos em alta tensão.</strong> Serviços acima de 1 kV são encaminhados
+                    para especialistas ou para a concessionária.
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section - Clean and Professional */}
-      <section className="section-padding">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '5rem', maxWidth: '800px', margin: '0 auto 5rem auto' }}>
-            <h2 style={{ fontSize: '3rem', marginBottom: '1.25rem' }}>Soluções de <span className="text-primary">Alta Performance</span></h2>
-            <p style={{ color: 'var(--c-metallic)', fontSize: '1.125rem' }}>Infraestrutura e sistemas inteligentes projetados para operações críticas. Reduza vulnerabilidades e otimize a gestão do seu patrimônio.</p>
-          </div>
-
-          <div className="grid grid-cols-3">
-            {[
-              { title: 'CFTV Inteligente', desc: 'Sistemas de videomonitoramento de alta resolução com IA para análise de comportamento e identificação facial.', icon: <Video size={32} />, link: '/servicos/cftv-inteligente' },
-              { title: 'Antenas Antifurto', desc: 'Soluções EAS discretas e modernas, com alta taxa de detecção para redução drástica de perdas em loja.', icon: <Radio size={32} />, link: '/servicos/antenas-antifurto' },
-              { title: 'Controle de Acesso', desc: 'Gestão de fluxo corporativo com catracas, biometria e softwares centralizados para múltiplas filiais.', icon: <Lock size={32} />, link: '/servicos/controle-de-acesso' },
-              { title: 'Manutenção Preventiva', desc: 'Rotinas rigorosas de inspeção para garantir 100% de disponibilidade dos seus equipamentos de segurança.', icon: <Wrench size={32} />, link: '/servicos/manutencao-preventiva' },
-              { title: 'Inteligência de Varejo', desc: 'Integração de dados de fluxo e mapas de calor para otimização de layout de loja e inteligência de negócios.', icon: <Map size={32} />, link: '/servicos/seguranca-para-redes-varejistas' },
-              { title: 'NOC & Suporte 24/7', desc: 'Monitoramento contínuo de health check da infraestrutura, garantindo resposta imediata a qualquer falha técnica.', icon: <Clock size={32} />, link: '/servicos/suporte-emergencial' },
-              { title: 'Instalação Elétrica', desc: 'Projetos e execução elétrica para empresas, residências e consultórios: quadros de distribuição, aterramento, circuitos dedicados e adequação às normas técnicas.', icon: <Zap size={32} />, link: '/servicos/instalacao-eletrica' },
-              { title: 'Automação Residencial e Consultórios', desc: 'Iluminação inteligente, climatização, cortinas e cenas automatizadas integradas à segurança e ao controle de acesso.', icon: <House size={32} />, link: '/servicos/automacao-residencial-e-consultorios' },
-              { title: 'Sonorização Ambiente', desc: 'Áudio ambiente distribuído de alta fidelidade para lojas, consultórios e residências, com controle por zonas e integração aos demais sistemas.', icon: <Speaker size={32} />, link: '/servicos/sonorizacao-ambiente' }
-            ].map((service, index) => (
-              <div key={index} className="premium-card">
-                <div style={{ width: '64px', height: '64px', borderRadius: '16px', background: 'rgba(0, 86, 210, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-blue-primary)', marginBottom: '1.5rem' }}>
-                  {service.icon}
-                </div>
-                <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem', color: 'var(--c-dark-blue)' }}>{service.title}</h3>
-                <p style={{ color: 'var(--c-metallic)', fontSize: '1rem', marginBottom: '2rem', lineHeight: '1.6' }}>{service.desc}</p>
-                <Link href={service.link} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--c-blue-primary)', fontSize: '0.875rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  Conheça a solução <ArrowRight size={16} />
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Cases Section */}
-      <section className="section-padding" style={{ backgroundColor: 'var(--c-bg-light)', borderTop: '1px solid var(--c-border-light)' }}>
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '4rem', maxWidth: '800px', margin: '0 auto 4rem auto' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <span style={{ width: '30px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-              <span style={{ color: 'var(--c-blue-primary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.875rem' }}>Casos de Sucesso</span>
-              <span style={{ width: '30px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-            </div>
-            <h2 style={{ fontSize: '3rem', marginBottom: '1.25rem' }}>Tecnologia aplicada na prática.</h2>
-            <p style={{ color: 'var(--c-metallic)', fontSize: '1.125rem' }}>Veja como implementamos soluções de segurança nas maiores redes do país, desde o caixa até as portas da loja.</p>
-          </div>
-
-          <div className="grid grid-cols-3">
-            <div className="premium-card" style={{ padding: 0, overflow: 'hidden' }}>
-              <img src="/images/case_antenas_rf_loja.png" alt="Implementação de antenas antifurto RF na entrada da loja" style={{ width: '100%', height: '250px', objectFit: 'cover' }} />
-              <div style={{ padding: '2rem' }}>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--c-dark-blue)' }}>Antenas RF e Prevenção</h3>
-                <p style={{ color: 'var(--c-metallic)', fontSize: '0.9rem' }}>Implementação de antenas antifurto elegantes na entrada, sem impactar a arquitetura visual da loja.</p>
-              </div>
             </div>
 
-            <div className="premium-card" style={{ padding: 0, overflow: 'hidden' }}>
-              <img src="/images/case_desativador_rf_1777419614796.png" alt="Desativador RF no Caixa" style={{ width: '100%', height: '250px', objectFit: 'cover' }} />
-              <div style={{ padding: '2rem' }}>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--c-dark-blue)' }}>Desativação no PDV</h3>
-                <p style={{ color: 'var(--c-metallic)', fontSize: '0.9rem' }}>Desativador de etiquetas embutido nos caixas para uma experiência de checkout rápida e invisível.</p>
-              </div>
-            </div>
-
-            <div className="premium-card" style={{ padding: 0, overflow: 'hidden' }}>
-              <img src="/images/case_noc_monitoring_1777419631868.png" alt="Monitoramento Centralizado" style={{ width: '100%', height: '250px', objectFit: 'cover' }} />
-              <div style={{ padding: '2rem' }}>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--c-dark-blue)' }}>Central de Monitoramento</h3>
-                <p style={{ color: 'var(--c-metallic)', fontSize: '0.9rem' }}>Operação NOC 24/7 centralizando dados de centenas de filiais em tempo real.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Differentials Section - High Trust Layout */}
-      <section className="section-padding" style={{ backgroundColor: 'var(--c-white)', borderTop: '1px solid var(--c-border-light)' }}>
-        <div className="container flex-responsive" style={{ alignItems: 'center', gap: '4rem' }}>
-          <div style={{ flex: 1, position: 'relative', width: '100%' }}>
-             {/* Corporate Abstract Element representing technology */}
-             <div style={{ width: '100%', aspectRatio: '16/9', background: 'var(--c-bg-light)', borderRadius: '24px', border: '1px solid var(--c-border-light)', overflow: 'hidden', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 40px rgba(0,0,0,0.05)' }}>
-               <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: 'linear-gradient(135deg, rgba(0,86,210,0.05) 0%, rgba(0,229,255,0.05) 100%)' }}></div>
-               <div style={{ textAlign: 'center', zIndex: 1 }}>
-                 <Cpu size={80} color="var(--c-blue-primary)" style={{ marginBottom: '1.5rem', opacity: 0.9 }} />
-                 <p style={{ color: 'var(--c-dark-blue)', fontFamily: 'var(--font-heading)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '1rem' }}>Operação Centralizada</p>
-               </div>
-             </div>
-          </div>
-
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-              <span style={{ width: '30px', height: '2px', background: 'var(--c-blue-primary)' }}></span>
-              <span style={{ color: 'var(--c-blue-primary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.875rem' }}>Por que a ARC Soluções Integradas?</span>
-            </div>
-            <h2 style={{ marginBottom: '1.5rem', lineHeight: '1.1' }}>Sua expansão suportada por uma infraestrutura <span className="text-primary">sólida.</span></h2>
-            <p style={{ color: 'var(--c-metallic)', marginBottom: '2.5rem', fontSize: '1.125rem', lineHeight: '1.8' }}>
-              A complexidade de gerenciar centenas de lojas exige um parceiro capaz de entregar padronização nacional e cumprimento rigoroso de SLAs.
-            </p>
-            
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              {[
-                'Projetos 100% padronizados em todas as unidades',
-                'Contratos corporativos de SLA com atendimento garantido',
-                'Engenheiros especialistas nas principais marcas mundiais',
-                'Estoque estratégico para rápida reposição (RMA)',
-                'Plataforma própria de chamados e relatórios gerenciais'
-              ].map((item, i) => (
-                <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
-                  <div style={{ width: '24px', height: '24px', borderRadius: '50%', background: 'var(--c-blue-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                    <CheckCircle2 size={14} color="white" />
-                  </div>
-                  <span style={{ fontSize: '1.05rem', color: 'var(--c-dark-blue)', fontWeight: 500 }}>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section - Sophisticated */}
-      <section className="section-padding" style={{ background: 'var(--c-bg-light)', borderTop: '1px solid var(--c-border-light)' }}>
-        <div className="container">
-          <div style={{ background: 'linear-gradient(135deg, var(--c-dark-blue) 0%, var(--c-blue-accent) 100%)', borderRadius: '24px', padding: '5rem 3rem', textAlign: 'center', position: 'relative', overflow: 'hidden', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.25)' }}>
-            <div style={{ position: 'absolute', top: 0, right: 0, width: '100%', height: '100%', background: 'radial-gradient(circle at right, rgba(0, 86, 210, 0.5) 0%, transparent 60%)', zIndex: 0 }}></div>
-            
-            <div style={{ position: 'relative', zIndex: 1, maxWidth: '800px', margin: '0 auto' }}>
-              <h2 style={{ fontSize: '3rem', marginBottom: '1.5rem', color: 'var(--c-white)' }}>Otimize sua segurança e reduza custos operacionais.</h2>
-              <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '1.25rem', marginBottom: '3rem' }}>
-                Agende uma reunião técnica com nossos engenheiros e descubra como grandes varejistas estão escalando suas operações com a ARC Soluções Integradas.
+            <div>
+              <span className="eyebrow">Por que a ARC</span>
+              <h2>Segurança elétrica não combina com improviso</h2>
+              <p style={{ margin: '1.2rem 0 1.8rem', color: 'var(--muted)', lineHeight: 1.8 }}>
+                Trabalhamos com procedimento, identificação de circuitos e teste antes da entrega. É o
+                que permite manter a instalação previsível hoje e fácil de manter amanhã.
               </p>
-              <div className="flex-responsive" style={{ justifyContent: 'center', gap: '1.5rem' }}>
-                <Link href="/orcamento" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.125rem' }}>
-                  Solicitar Proposta Comercial
-                </Link>
-                <Link href="/contato" className="btn btn-secondary" style={{ padding: '1rem 2.5rem', fontSize: '1.125rem', color: 'var(--c-white)', borderColor: 'rgba(255,255,255,0.3)' }}>
-                  Falar com Consultor
+
+              <ul className="feature-list">
+                <li><Check size={17} /> Diagnóstico antes do orçamento, sem serviço surpresa</li>
+                <li><Check size={17} /> Circuitos identificados e documentados</li>
+                <li><Check size={17} /> Equipe com formação técnica e prática em campo</li>
+                <li><Check size={17} /> Comunicação direta por WhatsApp durante o serviço</li>
+                <li><Check size={17} /> Manutenção programada para não parar sua operação</li>
+              </ul>
+
+              <div className="btn-row" style={{ marginTop: '2rem' }}>
+                <Link href="/sobre-a-empresa" className="btn btn-primary">
+                  Conhecer a ARC <ArrowRight size={17} />
                 </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Regiões */}
+      <section className="section section--soft">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">Regiões atendidas</span>
+            <h2>Duas bases para atender você</h2>
+            <p>
+              Matriz em Guarulhos e filial em São José dos Campos, com deslocamento para a Grande São
+              Paulo, Alto Tietê e Vale do Paraíba.
+            </p>
+          </div>
+
+          <div className="grid grid-2">
+            <div className="card">
+              <span className="icon-box"><MapPin size={25} /></span>
+              <h3>Matriz Guarulhos</h3>
+              <p>
+                Base principal para a Grande São Paulo, Alto Tietê e região do aeroporto. Atendimento a
+                comércios, condomínios e empresas.
+              </p>
+            </div>
+            <div className="card">
+              <span className="icon-box"><MapPin size={25} /></span>
+              <h3>Filial São José dos Campos</h3>
+              <p>
+                Base no Vale do Paraíba para atender indústrias, clínicas, lojas e residências com
+                deslocamento mais curto.
+              </p>
+            </div>
+          </div>
+
+          <div className="chip-row" style={{ justifyContent: 'center', marginTop: '2rem' }}>
+            {areaServed.map((cidade) => (
+              <span className="chip" key={cidade}>{cidade}</span>
+            ))}
+          </div>
+
+          <div className="text-center" style={{ marginTop: '2rem' }}>
+            <Link href="/atendimento" className="btn btn-outline">
+              Ver todas as cidades <ArrowRight size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section section--white">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow eyebrow--center">Dúvidas frequentes</span>
+            <h2>Perguntas que recebemos com frequência</h2>
+          </div>
+
+          <div className="faq">
+            {faq.map((item) => (
+              <details key={item.pergunta}>
+                <summary>{item.pergunta}</summary>
+                <p>{item.resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section section--soft">
+        <div className="container">
+          <div className="cta-panel">
+            <span className="hero-badge" style={{ marginBottom: '1.4rem' }}>
+              <Clock size={15} /> Retorno em até 24h úteis
+            </span>
+            <h2>Precisa de um eletricista que documenta o que faz?</h2>
+            <p>
+              Envie o que você precisa e receba um diagnóstico com escopo, prazo e proposta. Sem
+              compromisso.
+            </p>
+            <div className="btn-row">
+              <Link href="/orcamento" className="btn btn-accent btn-lg">
+                Solicitar orçamento <ArrowRight size={18} />
+              </Link>
+              <a
+                href={whatsappLink(quoteMessage())}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-ghost-light btn-lg"
+              >
+                <Phone size={18} /> {site.phone.display}
+              </a>
             </div>
           </div>
         </div>
