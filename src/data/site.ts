@@ -6,9 +6,9 @@ export const site = {
   shortName: 'ARC Elétrica',
   legalName: 'ARC Soluções Elétricas',
   url: 'https://arcsolucoeseletricas.com.br',
-  tagline: 'Instalação, manutenção e SPDA em baixa tensão',
+  tagline: 'Instalação, manutenção e SPDA',
   description:
-    'Instalações elétricas, manutenção preventiva e corretiva e SPDA (para-raios) para empresas, condomínios e residências. Atuação exclusiva em baixa tensão, conforme NBR 5410 e NBR 5419.',
+    'Instalações elétricas, manutenção preventiva e corretiva e SPDA (para-raios) para empresas, condomínios e residências. Projeto, execução e documentação conforme NBR 5410 e NBR 5419.',
   phone: {
     display: '(11) 97309-8174',
     whatsapp: '5511973098174',
@@ -53,14 +53,15 @@ export function whatsappLink(message?: string) {
 }
 
 export function quoteMessage(context?: string) {
-  const intro = 'Olá! Gostaria de um orçamento de serviço elétrico em baixa tensão.';
-  return context ? `${intro} ${context}` : intro;
+  const intro = 'Olá! Em que podemos ajudar?';
+  const body = context ?? 'Diga seu nome e o que você precisa.';
+  return `${intro}\n\n${body}`;
 }
 
 export const compliance = [
   {
     title: 'NBR 5410',
-    text: 'Instalações elétricas de baixa tensão',
+    text: 'Instalações elétricas prediais',
   },
   {
     title: 'NBR 5419',
@@ -71,7 +72,7 @@ export const compliance = [
     text: 'Segurança em instalações e serviços em eletricidade',
   },
   {
-    title: 'Até 1 kV',
-    text: 'Atuação exclusiva em baixa tensão',
+    title: 'Projeto e laudo',
+    text: 'Memorial, diagramas e testes registrados',
   },
 ] as const;

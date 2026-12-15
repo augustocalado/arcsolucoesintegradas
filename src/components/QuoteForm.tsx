@@ -13,7 +13,7 @@ export default function QuoteForm() {
     const data = new FormData(event.currentTarget);
 
     const linhas = [
-      'Olá! Gostaria de solicitar um orçamento de serviço elétrico.',
+      'Olá! Em que podemos ajudar?',
       '',
       `Nome: ${data.get('nome')}`,
       `Empresa / condomínio: ${data.get('empresa') || '—'}`,
@@ -24,7 +24,7 @@ export default function QuoteForm() {
       `Serviço: ${data.get('servico')}`,
       `Urgência: ${data.get('urgencia')}`,
       '',
-      `Detalhes: ${data.get('detalhes') || '—'}`,
+      `O que precisa: ${data.get('detalhes') || '—'}`,
     ];
 
     const url = `https://wa.me/${site.phone.whatsapp}?text=${encodeURIComponent(linhas.join('\n'))}`;
@@ -107,14 +107,15 @@ export default function QuoteForm() {
         </div>
 
         <div className="field">
-          <label htmlFor="detalhes">Detalhes do serviço</label>
+          <label htmlFor="detalhes">O que você precisa? *</label>
           <textarea
             id="detalhes"
             name="detalhes"
             rows={4}
-            placeholder="Descreva o imóvel, a quantidade de pontos, o problema ou o que precisa ser executado."
+            required
+            placeholder="Ex.: preciso trocar o disjuntor do chuveiro, revisar o quadro ou instalar 3 tomadas na cozinha."
           />
-          <span className="field-hint">Se tiver fotos do quadro ou do local, envie depois pelo WhatsApp.</span>
+          <span className="field-hint">Descreva com suas palavras. Se tiver fotos do quadro ou do local, envie depois pelo WhatsApp.</span>
         </div>
 
         <button type="submit" className="btn btn-primary btn-lg btn-block">
@@ -128,7 +129,7 @@ export default function QuoteForm() {
         )}
 
         <p className="field-hint" style={{ textAlign: 'center' }}>
-          Atendimento exclusivo em baixa tensão (até 1 kV).
+          Instalações, manutenção e SPDA · Guarulhos, São José dos Campos e região.
         </p>
       </div>
     </form>
